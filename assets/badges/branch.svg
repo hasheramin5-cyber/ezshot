@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="24" viewBox="0 0 136 24" role="img" aria-label="Branch: ezshot">
+  <rect x="0" y="0" width="66" height="24" fill="#000000"/>
+  <rect x="66" y="0" width="70" height="24" fill="#FF0000"/>
+  <rect x="0.5" y="0.5" width="135" height="23" fill="none" stroke="#000000" stroke-width="1"/>
+  <text x="33" y="15.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">BRANCH</text>
+  <text x="101" y="15.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1">EZSHOT</text>
+</svg>

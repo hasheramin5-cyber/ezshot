@@ -1,90 +1,91 @@
-# EzShot
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/ezshot-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/ezshot-logo-light.svg" />
+    <img src="./assets/ezshot-logo-light.svg" alt="EZSHOT 简单" width="460" />
+  </picture>
+</p>
 
-EzShot is an open, code-first film studio. Connect an AI agent, describe a film
-in plain language, choose an export folder, and render a finished video using
-proven open-source engines (Blender Cycles and FFmpeg).
+<p align="center">
+  Open, code-first film studio for any AI agent. Describe a shot, pick a folder, render real video.
+</p>
 
-> Status: **Milestone 0 (foundation and environment verification)** is active.
-> Rendering scenes, audio synthesis, long-video orchestration, and the local
-> browser UI arrive in later milestones. See [`PROGRESS.md`](./PROGRESS.md) and
-> [`ARCHITECTURE.md`](./ARCHITECTURE.md).
+<p align="center">
+  <a href="./LICENSE"><img src="./assets/badges/license.svg" alt="License: Apache 2.0 and GPL 3.0" /></a>
+  <a href="./ezshot.versions.json"><img src="./assets/badges/python.svg" alt="Python 3.12+" /></a>
+  <a href="./ezshot.versions.json"><img src="./assets/badges/blender.svg" alt="Blender 5.2 LTS" /></a>
+  <a href="./.github/workflows/ci.yml"><img src="./assets/badges/branch.svg" alt="Branch: ezshot" /></a>
+</p>
 
-## Licensing (Dual-License Separation)
+---
 
-EzShot maintains a real, tested separation between two open-source licenses:
+<p align="center">
+  <img src="./assets/sample-tea-option-a.png" alt="Real Cycles render of a glass cup of tea on a wooden table" width="760" />
+</p>
+<p align="center">
+  <sub>Real frame rendered by EzShot in Blender Cycles (1280x720, 96 samples, CPU). Early procedural version before CC0 photo textures.</sub>
+</p>
 
-- **Apache License 2.0** ([`LICENSE`](./LICENSE)): applies to everything outside
-  `renderers/blender_worker/` (including `src/ezshot/`, `tests/`, docs, and
-  future UI/CLI code). Apache-2.0 code **never** imports Blender Python modules
-  (`bpy`, `bmesh`, `mathutils`, etc.).
-- **GPL-3.0-or-later** ([`renderers/blender_worker/LICENSE`](./renderers/blender_worker/LICENSE)):
-  applies to `renderers/blender_worker/`, which imports Blender's `bpy` API and
-  runs only inside a separate Blender subprocess.
+## Quick Start
 
-The two sides communicate exclusively through plain JSON files and rendered
-media files on disk. External binaries (Blender and FFmpeg) are invoked as
-separate command-line programs and are never bundled into EzShot.
-
-See [`NOTICE`](./NOTICE) and [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md)
-for details. `tests/test_license_boundary.py` enforces this boundary in CI.
-
-## Prerequisites
-
-EzShot targets these pinned versions (also recorded in
-[`ezshot.versions.json`](./ezshot.versions.json)):
-
-| Tool | Required / Tested | Notes |
-| --- | --- | --- |
-| Python | `>= 3.12` | Core runtime (managed inside `.venv` by `uv`) |
-| `uv` | `0.11+` | Environment and lockfile manager |
-| Git | `2.x` | Version control |
-| Blender | `5.2.x` LTS (tested `5.2.3`) | Separate GPL-3.0-or-later subprocess |
-| FFmpeg / ffprobe | `9.1` | Separate CLI media encoder and verifier |
-
-### Installing External Tools on Windows (`winget`)
+Install the external tools once, then verify your machine:
 
 ```powershell
-# Exact Blender 5.2 LTS (5.2.3)
 winget install --id BlenderFoundation.Blender --exact --version 5.2.3
-
-# FFmpeg (includes ffprobe)
 winget install --id Gyan.FFmpeg --exact
-```
-
-Note: `BlenderFoundation.Blender.LTS.5.2` is not currently published as a
-separate winget package ID, so we pin `BlenderFoundation.Blender --version 5.2.3`.
-
-## Quick Setup
-
-```powershell
 uv sync --dev
 uv run ezshot doctor --probe-blender
 ```
 
-`ezshot doctor` checks Python, `uv`, Git, Blender (`5.2.x` LTS strictly),
-FFmpeg, `ffprobe`, RAM, free disk space (minimum 5 GB floor), and the
-dual-license files. Adding `--probe-blender` runs the GPL-3.0-or-later worker
-in headless Blender to verify subprocess communication and available Cycles
-CPU/GPU devices.
-
-## Commands (Milestone 0)
+Check version info:
 
 ```powershell
 uv run ezshot version
-uv run ezshot doctor
-uv run ezshot doctor --json
-uv run ezshot doctor --probe-blender
 ```
 
-## Development & Branch Convention
+Always save user renders outside the EzShot installation folder.
 
-- Default branch: **`ezshot`** (not `main`).
-- Create one branch per task from `ezshot`, open a pull request back into
-  `ezshot`, and merge only after all tests and CI checks pass.
-- Local checks:
+## Features
 
-```powershell
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest -v
-```
+Available now (on branch `ezshot`):
+
+- Dual-license core with strict process isolation between Apache 2.0 code and the GPL 3.0 Blender worker.
+- Environment checker (`ezshot doctor`) that confirms Python, `uv`, Git, Blender 5.2 LTS, FFmpeg, disk space, and headless Cycles IPC.
+- Automated tests, AST import-boundary guard, and GitHub Actions CI on Ubuntu and Windows.
+
+In progress / planned:
+
+- Photorealistic tea shot pipeline, frame QA, and chunked encode, verify, delete rendering.
+- Director presets for camera, lens, light, material, weather, acting, physics, color grade, and sound.
+- Offline voiceover in English, Urdu, and Hindi, plus your own recorded voice.
+- Long-video tests up to 60 minutes with resume after crashes.
+- One-step `ezshot setup` that asks permission before installing tools.
+- Marketplace install and agent skill at `.agents/skills/ezshot/SKILL.md`.
+- Reference-video style transfer and existing video editing.
+- Local browser UI and optional cloud GPU plug-ins.
+
+## Use With Any AI Agent
+
+Connect any coding agent to this repository and read [`AGENTS.md`](./AGENTS.md).
+Describe the video in plain English, let the agent edit readable YAML project files, approve stills first, and pick an export folder before rendering.
+
+## Roadmap
+
+1. **M0 (done):** Setup, dual-license foundation, CI, `ezshot doctor`.
+2. **M1 (active):** 5-second tea shot with still approval and speed check.
+3. **M2:** Director controls, presets, CC0 assets, external export folder rule.
+4. **M3:** Frame-locked audio, recorded voice, EN/UR/HI TTS audit, reference-video editing.
+5. **M4:** Caching, resume, low-disk stop, endurance tests (10s to 60m).
+6. **M5:** Agent skill, marketplace package, one-step setup, short docs.
+7. **M6:** Local browser UI and optional cloud GPU plug-ins.
+
+See [`ARCHITECTURE.md`](./ARCHITECTURE.md) and [`PROGRESS.md`](./PROGRESS.md) for details.
+
+## License
+
+EzShot splits its code across two open licenses:
+
+- **Apache 2.0** ([`LICENSE`](./LICENSE)): core app, CLI, tests, and docs. Never imports Blender APIs.
+- **GPL-3.0-or-later** ([`renderers/blender_worker/LICENSE`](./renderers/blender_worker/LICENSE)): only `renderers/blender_worker/`, called as a separate Blender subprocess.
+
+Both sides communicate only through plain JSON files and images. External tools (Blender 5.2.3 LTS and FFmpeg 9.1) are not bundled. See [`NOTICE`](./NOTICE) and [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md).
