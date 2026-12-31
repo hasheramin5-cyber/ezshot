@@ -13,6 +13,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from ezshot.assets_manager import load_all_cached_assets
+from ezshot.audio import mix_audio_tracks, mux_audio_with_video
 from ezshot.cache import compute_chunk_content_hash
 from ezshot.config import MIN_FREE_DISK_GB
 from ezshot.overlays import apply_overlays_to_video
@@ -347,22 +348,33 @@ def render_project_chunked(
         ordered_segments.append(segment_path)
 
     final_mp4 = export_dir / f"{project.name}_{quality}.mp4"
+    video_target = (
+        work_dir / f"{project.name}_{quality}_video_only.mp4" if project.scene.audio else final_mp4
+    )
     if project.scene.overlays:
         raw_mp4 = work_dir / f"{project.name}_{quality}_raw.mp4"
         concatenate_segments(ordered_segments, raw_mp4)
         apply_overlays_to_video(
             raw_mp4,
-            final_mp4,
+            video_target,
             project.scene.overlays,
             width=profile.width,
             height=profile.height,
         )
     else:
-        concatenate_segments(ordered_segments, final_mp4)
+        concatenate_segments(ordered_segments, video_target)
     verify_video_with_ffprobe(
-        video_path=final_mp4,
+        video_path=video_target,
         expected_frames=project.output.total_frames,
         expected_width=profile.width,
         expected_height=profile.height,
     )
+    if project.scene.audio:
+        master_wav = work_dir / f"{project.name}_{quality}_master_48k.wav"
+        mix_audio_tracks(
+            project.scene.audio,
+            duration_seconds=project.output.duration_seconds,
+            output_wav=master_wav,
+        )
+        mux_audio_with_video(video_target, master_wav, final_mp4)
     return final_mp4
