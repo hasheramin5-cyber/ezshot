@@ -4,10 +4,12 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from ezshot.scene import GeneralSceneConfig, Keyframe
 
 
 class _StrictModel(BaseModel):
@@ -28,49 +30,23 @@ class OutputConfig(_StrictModel):
 
 
 class CameraConfig(_StrictModel):
-    """Physical lens and slow push-in camera path (world coordinates in meters)."""
+    """Physical lens and simple push-in or full keyframed camera path (meters)."""
 
-    lens_mm: float = Field(default=85.0, gt=10.0, le=300.0)
-    f_stop: float = Field(default=2.2, ge=0.95, le=22.0)
+    lens_mm: float = Field(default=50.0, gt=10.0, le=300.0)
+    f_stop: float = Field(default=2.8, ge=0.95, le=22.0)
     sensor_width_mm: float = Field(default=36.0, gt=5.0, le=100.0)
-    start_pos: list[float] = Field(min_length=3, max_length=3)
-    end_pos: list[float] = Field(min_length=3, max_length=3)
-    target: list[float] = Field(min_length=3, max_length=3)
+    start_pos: list[float] = Field(
+        default_factory=lambda: [0.0, -4.0, 1.5], min_length=3, max_length=3
+    )
+    end_pos: list[float] | None = Field(default=None, min_length=3, max_length=3)
+    target: list[float] = Field(default_factory=lambda: [0.0, 0.0, 0.8], min_length=3, max_length=3)
     shutter_angle: float = Field(default=180.0, ge=0.0, le=360.0)
-    focus_offset_m: float = Field(default=0.0, ge=-0.5, le=0.5)
-
-
-class LightingConfig(_StrictModel):
-    """Window light, cool sky fill, and rim lighting controls."""
-
-    preset: str = Field(default="golden_backlight")
-    key_azimuth_deg: float = Field(default=145.0, ge=-180.0, le=180.0)
-    key_elevation_deg: float = Field(default=22.0, ge=2.0, le=85.0)
-    key_temp_k: float = Field(default=3600.0, ge=1800.0, le=12000.0)
-    key_energy: float = Field(default=240.0, ge=0.0)
-    key_size_m: float = Field(default=0.55, gt=0.02, le=5.0)
-    window_mullions: bool = True
-    fill_temp_k: float = Field(default=7200.0, ge=1800.0, le=15000.0)
-    fill_energy: float = Field(default=22.0, ge=0.0)
-    rim_energy: float = Field(default=18.0, ge=0.0)
-    ambient_strength: float = Field(default=0.04, ge=0.0)
-    room_haze_density: float = Field(default=0.0, ge=0.0, le=0.1)
-
-
-class TeaSceneConfig(_StrictModel):
-    """Physical props and material parameters for the tea-table scene."""
-
-    scene_type: Literal["tea_table"] = "tea_table"
-    wood_tone: Literal["walnut", "warm_oak", "dark_walnut"] = "walnut"
-    wood_roughness: float = Field(default=0.28, ge=0.05, le=0.95)
-    glass_thickness_mm: float = Field(default=3.0, ge=1.0, le=8.0)
-    glass_has_handle: bool = True
-    tea_level: float = Field(default=0.76, ge=0.5, le=0.9)
-    tea_absorption_density: float = Field(default=62.0, gt=0.0, le=250.0)
-    tea_scatter_density: float = Field(default=1.8, ge=0.0, le=30.0)
-    steam_density: float = Field(default=0.10, ge=0.0, le=1.0)
-    show_coaster: bool = False
-    show_spoon: bool = True
+    focus_distance_m: float | None = Field(default=None, gt=0.05)
+    focus_object_id: str | None = None
+    focus_offset_m: float = Field(default=0.0, ge=-5.0, le=5.0)
+    animate_location: list[Keyframe] = Field(default_factory=list)
+    animate_target: list[Keyframe] = Field(default_factory=list)
+    animate_lens_mm: list[Keyframe] = Field(default_factory=list)
 
 
 class ColorGradeConfig(_StrictModel):
@@ -79,20 +55,19 @@ class ColorGradeConfig(_StrictModel):
     view_transform: str = Field(default="AgX")
     look: str = Field(default="AgX - Medium High Contrast")
     exposure: float = Field(default=0.0, ge=-5.0, le=5.0)
-    glare_mix: float = Field(default=0.07, ge=0.0, le=0.5)
-    vignette_strength: float = Field(default=0.08, ge=0.0, le=0.6)
+    glare_mix: float = Field(default=0.0, ge=0.0, le=0.5)
+    vignette_strength: float = Field(default=0.0, ge=0.0, le=0.6)
     grain_strength: float = Field(default=0.0, ge=0.0, le=0.2)
 
 
 class FilmProject(_StrictModel):
-    """Top-level EzShot YAML project definition."""
+    """Top-level EzShot YAML project definition for any video scene."""
 
     name: str = Field(min_length=1)
     description: str = ""
     output: OutputConfig = Field(default_factory=OutputConfig)
-    camera: CameraConfig
-    lighting: LightingConfig = Field(default_factory=LightingConfig)
-    scene: TeaSceneConfig = Field(default_factory=TeaSceneConfig)
+    camera: CameraConfig = Field(default_factory=CameraConfig)
+    scene: GeneralSceneConfig = Field(default_factory=GeneralSceneConfig)
     grade: ColorGradeConfig = Field(default_factory=ColorGradeConfig)
 
     @field_validator("name")

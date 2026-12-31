@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 
 AssetKind = Literal["hdri", "texture", "model"]
 POLYHAVEN_API = "https://api.polyhaven.com"
-USER_AGENT = "EzShot/0.1 (CC0 asset fetcher)"
+USER_AGENT = "EzShot/0.2 (CC0 asset fetcher)"
 
 
 class AssetSpec(BaseModel):
@@ -163,8 +163,8 @@ def write_credits_markdown(credits: list[AssetCredit], output_path: Path) -> Non
     lines = [
         "# Asset Credits",
         "",
-        "All downloaded environment textures, HDRIs, and background props used by",
-        "EzShot examples are public domain (`CC0-1.0`) from Poly Haven.",
+        "All downloaded environment textures, HDRIs, and 3D models cached locally",
+        "by EzShot are listed below with exact author and license information.",
         "",
         "Downloaded files are stored locally under `.ezshot_cache/assets/` and are",
         "not committed to Git.",
@@ -176,44 +176,79 @@ def write_credits_markdown(credits: list[AssetCredit], output_path: Path) -> Non
         authors = ", ".join(item.authors) if item.authors else "Poly Haven Contributors"
         lines.append(
             f"| `{item.asset_id}` ({item.name}) | {item.kind} | {authors} | "
-            f"`{item.license}` | [Poly Haven]({item.source_url}) | {item.purpose} |"
+            f"`{item.license}` | [Source]({item.source_url}) | {item.purpose} |"
         )
     lines.append("")
     output_path.write_text("\n".join(lines), encoding="utf-8")
+
+
+def _load_manifest_dict(manifest_path: Path) -> dict[str, Any]:
+    if not manifest_path.is_file():
+        return {}
+    return json.loads(manifest_path.read_text(encoding="utf-8"))
+
+
+def fetch_polyhaven_by_id(
+    repo_root: Path,
+    asset_id: str,
+    kind: AssetKind,
+    resolution: str = "2k",
+    purpose: str = "User scene asset",
+) -> AssetCredit:
+    """Fetch one Poly Haven CC0 asset, merge into manifest.json, and update CREDITS.md."""
+    cache_dir = repo_root / ".ezshot_cache" / "assets"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    spec = AssetSpec(asset_id=asset_id, kind=kind, resolution=resolution, purpose=purpose)
+    credit = fetch_polyhaven_asset(spec, cache_dir)
+
+    manifest_path = cache_dir / "manifest.json"
+    merged = _load_manifest_dict(manifest_path)
+    merged[asset_id] = credit.model_dump()
+    manifest_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+
+    credits = [AssetCredit.model_validate(entry) for entry in merged.values()]
+    write_credits_markdown(credits, repo_root / "CREDITS.md")
+    return credit
 
 
 def fetch_tea_shot_assets(
     repo_root: Path,
     specs: list[AssetSpec] | None = None,
 ) -> dict[str, AssetCredit]:
-    """Download the tea-shot CC0 bundle, write manifest JSON, and update CREDITS.md."""
+    """Download the legacy tea-shot CC0 bundle and update CREDITS.md."""
     cache_dir = repo_root / ".ezshot_cache" / "assets"
     cache_dir.mkdir(parents=True, exist_ok=True)
-    credits: list[AssetCredit] = []
+    manifest_path = cache_dir / "manifest.json"
+    merged = _load_manifest_dict(manifest_path)
     bundle: dict[str, AssetCredit] = {}
     for spec in specs or TEA_SHOT_CC0_ASSETS:
         credit = fetch_polyhaven_asset(spec, cache_dir)
-        credits.append(credit)
         bundle[spec.asset_id] = credit
+        merged[spec.asset_id] = credit.model_dump()
 
-    manifest = cache_dir / "tea_shot_manifest.json"
-    manifest.write_text(
-        json.dumps({k: v.model_dump() for k, v in bundle.items()}, indent=2),
-        encoding="utf-8",
-    )
+    manifest_path.write_text(json.dumps(merged, indent=2), encoding="utf-8")
+    credits = [AssetCredit.model_validate(entry) for entry in merged.values()]
     write_credits_markdown(credits, repo_root / "CREDITS.md")
     return bundle
 
 
-def load_cached_tea_assets(repo_root: Path) -> dict[str, dict[str, str]]:
-    """Return {asset_id: files_dict} for cached tea-shot assets if present."""
-    manifest = repo_root / ".ezshot_cache" / "assets" / "tea_shot_manifest.json"
-    if not manifest.is_file():
-        return {}
-    data = json.loads(manifest.read_text(encoding="utf-8"))
+def load_all_cached_assets(repo_root: Path) -> dict[str, dict[str, str]]:
+    """Return {asset_id: files_dict} across manifest.json and legacy tea manifest."""
+    cache_dir = repo_root / ".ezshot_cache" / "assets"
+    combined: dict[str, Any] = {}
+    for name in ("tea_shot_manifest.json", "manifest.json"):
+        path = cache_dir / name
+        if path.is_file():
+            combined.update(json.loads(path.read_text(encoding="utf-8")))
+
     result: dict[str, dict[str, str]] = {}
-    for asset_id, entry in data.items():
+    for asset_id, entry in combined.items():
         files = entry.get("files", {})
-        if all(Path(p).is_file() for p in files.values()):
+        if files and all(Path(p).is_file() for p in files.values()):
             result[asset_id] = files
     return result
+
+
+def load_cached_tea_assets(repo_root: Path) -> dict[str, dict[str, str]]:
+    """Compatibility wrapper returning all locally cached verified assets."""
+    return load_all_cached_assets(repo_root)

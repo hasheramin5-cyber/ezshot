@@ -3,14 +3,16 @@
 
 from __future__ import annotations
 
+import json
+import sys
 from pathlib import Path
 from typing import Annotated
 
 import typer
 
 from ezshot import __version__
-from ezshot.assets_manager import fetch_tea_shot_assets
-from ezshot.chunk_pipeline import render_project_chunked
+from ezshot.assets_manager import AssetKind, fetch_polyhaven_by_id
+from ezshot.chunk_pipeline import ensure_external_export_dir, render_project_chunked
 from ezshot.config import load_pinned_versions
 from ezshot.doctor import DoctorReport, run_doctor
 from ezshot.inspect_frame import inspect_frame
@@ -18,6 +20,7 @@ from ezshot.paths import find_repo_root
 from ezshot.project import load_project
 from ezshot.quality import QualityTier, RenderEngine
 from ezshot.renderer import render_still, run_benchmark
+from ezshot.scene import get_scene_catalog
 
 app = typer.Typer(
     name="ezshot",
@@ -84,9 +87,42 @@ def doctor(
 
 
 @app.command()
+def catalog(
+    json_output: Annotated[bool, typer.Option("--json", help="Print catalog as JSON.")] = False,
+) -> None:
+    """List supported scene primitives, materials, lights, animations, overlays, and audio."""
+    data = get_scene_catalog()
+    if json_output:
+        typer.echo(json.dumps(data, indent=2))
+        return
+    typer.echo(f"EzShot scene catalog (schema {data['schema_version']})")
+    typer.echo(f"  objects:   {', '.join(data['objects']['kinds'])}")
+    typer.echo(f"  materials: {', '.join(data['materials']['kinds'])}")
+    typer.echo(f"  lights:    {', '.join(data['lights']['kinds'])}")
+    typer.echo(f"  sky:       {', '.join(data['world']['sky_presets'])}")
+    typer.echo(f"  overlays:  {', '.join(data['overlays']['positions'])}")
+    typer.echo(f"  audio:     {', '.join(data['audio']['kinds'])}")
+    typer.echo(f"  easing:    {', '.join(data['easing_modes'])}")
+
+
+@app.command()
+def validate(
+    project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
+) -> None:
+    """Validate a film project YAML file without starting Blender."""
+    project = load_project(project_file)
+    typer.echo(
+        f"VALID {project.name}: {project.output.duration_seconds}s @ {project.output.fps} fps "
+        f"({project.output.total_frames} frames), "
+        f"{len(project.scene.objects)} objects, {len(project.scene.lights)} lights, "
+        f"{len(project.scene.overlays)} overlays, {len(project.scene.audio)} audio tracks"
+    )
+
+
+@app.command()
 def still(
     project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
-    at: Annotated[float, typer.Option("--at", help="Timestamp in seconds.")] = 2.5,
+    at: Annotated[float, typer.Option("--at", help="Timestamp in seconds.")] = 1.0,
     quality: Annotated[
         QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
     ] = "draft",
@@ -157,16 +193,17 @@ def benchmark(
     project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
     at: Annotated[
         float, typer.Option("--at", help="Timestamp in seconds for benchmark frame.")
-    ] = 2.5,
+    ] = 1.0,
     out_dir: Annotated[
         Path,
-        typer.Option("--out-dir", help="Folder to save benchmark frames and JSON report."),
-    ] = Path("exports/benchmark"),
+        typer.Option("--out-dir", help="External folder to save benchmark frames and JSON."),
+    ] = ...,  # type: ignore[assignment]
     json_output: Annotated[bool, typer.Option("--json", help="Print report as JSON.")] = False,
 ) -> None:
     """Measure 1 draft frame and 1 cinema frame on this machine and project render times."""
+    safe_dir = ensure_external_export_dir(out_dir)
     project = load_project(project_file)
-    report = run_benchmark(project, out_dir=out_dir, at_seconds=at)
+    report = run_benchmark(project, out_dir=safe_dir, at_seconds=at)
     if json_output:
         typer.echo(report.model_dump_json(indent=2))
         return
@@ -194,8 +231,9 @@ def benchmark(
 def render(
     project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
     export_dir: Annotated[
-        Path, typer.Option("--export", help="Export folder outside the EzShot install folder.")
-    ] = ...,  # type: ignore[assignment]
+        Path | None,
+        typer.Option("--export", help="Export folder outside the EzShot install folder."),
+    ] = None,
     quality: Annotated[
         QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
     ] = "draft",
@@ -211,6 +249,18 @@ def render(
     fps: Annotated[int | None, typer.Option("--fps", help="Override output frame rate.")] = None,
 ) -> None:
     """Render project chunk-by-chunk (encode, verify, delete temp frames, assemble)."""
+    if export_dir is None:
+        if sys.stdin.isatty():
+            raw = typer.prompt(
+                "Where should EzShot save the finished video? (Must be outside the EzShot folder)"
+            )
+            export_dir = Path(raw.strip().strip('"'))
+        else:
+            raise typer.BadParameter(
+                "Missing --export folder. Ask the user where to save the video outside EzShot."
+            )
+    ensure_external_export_dir(export_dir)
+
     overrides = [f"output.fps={fps}"] if fps is not None else None
     project = load_project(project_file, overrides=overrides)
     if (width is None) != (height is None):
@@ -227,9 +277,20 @@ def render(
     typer.echo(f"Finished video written to {final_mp4}")
 
 
-@app.command("fetch-assets")
-def fetch_assets() -> None:
-    """Download CC0 tea-shot assets from Poly Haven and write CREDITS.md."""
+@app.command("fetch-asset")
+def fetch_asset(
+    asset_id: Annotated[str, typer.Argument(help="Poly Haven asset ID (e.g. brown_planks_09).")],
+    kind: Annotated[
+        AssetKind, typer.Option("--kind", help="Asset type: hdri, texture, or model.")
+    ] = ...,  # type: ignore[assignment]
+    resolution: Annotated[
+        str, typer.Option("--resolution", help="Resolution (1k, 2k, 4k).")
+    ] = "2k",
+    purpose: Annotated[
+        str, typer.Option("--purpose", help="Short note describing where the asset is used.")
+    ] = "Scene asset",
+) -> None:
+    """Download one CC0 Poly Haven asset and record its license in CREDITS.md."""
     root = find_repo_root()
-    bundle = fetch_tea_shot_assets(root)
-    typer.echo(f"Downloaded {len(bundle)} CC0 assets and updated CREDITS.md.")
+    credit = fetch_polyhaven_by_id(root, asset_id, kind, resolution=resolution, purpose=purpose)
+    typer.echo(f"Fetched {credit.asset_id} ({credit.license}) and updated CREDITS.md.")
