@@ -914,6 +914,11 @@ def build_scene(
     for light_spec in scene_cfg.get("lights", []):
         _build_light(coll, light_spec)
 
+    if scene_cfg.get("dragon_preset"):
+        from dragon_lookdev import build_dragon_hero
+
+        build_dragon_hero(coll, preset=str(scene_cfg["dragon_preset"]))
+
     _setup_camera(
         scene, coll, project["camera"], float(project["output"]["duration_seconds"]), at_seconds
     )
