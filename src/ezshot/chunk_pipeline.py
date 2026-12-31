@@ -13,10 +13,22 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from ezshot.config import MIN_FREE_DISK_GB
-from ezshot.paths import find_ffmpeg_executable
+from ezshot.paths import find_ffmpeg_executable, find_repo_root
 from ezshot.project import FilmProject
-from ezshot.quality import QUALITY_PROFILES, QualityTier
+from ezshot.quality import QualityTier, RenderEngine, resolve_quality_profile
 from ezshot.renderer import RenderError, ensure_disk_floor, render_chunk_frames
+
+
+def ensure_external_export_dir(export_dir: Path, repo_root: Path | None = None) -> Path:
+    """Reject export directories located inside the EzShot installation folder."""
+    resolved_export = export_dir.resolve()
+    root = (repo_root or find_repo_root()).resolve()
+    if resolved_export == root or resolved_export.is_relative_to(root):
+        raise ValueError(
+            f"Export folder {resolved_export} is inside the EzShot installation folder ({root}). "
+            "Choose a folder outside EzShot (for example, C:\\Users\\You\\Videos\\EzShot)."
+        )
+    return resolved_export
 
 
 class ChunkSpec(BaseModel):
@@ -225,17 +237,26 @@ def render_project_chunked(
     export_dir: Path,
     quality: QualityTier,
     *,
+    samples_override: int | None = None,
+    resolution_override: tuple[int, int] | None = None,
+    engine_override: RenderEngine | None = None,
     min_free_gb: float = MIN_FREE_DISK_GB,
     chunk_render_fn: ChunkRenderFn | None = None,
+    repo_root: Path | None = None,
 ) -> Path:
     """Render project chunk by chunk, encode, verify, delete temp frames, then assemble."""
-    export_dir = export_dir.resolve()
+    export_dir = ensure_external_export_dir(export_dir, repo_root=repo_root)
     work_dir = export_dir / ".work" / f"{project.name}_{quality}"
     segments_dir = work_dir / "segments"
     checkpoint_path = work_dir / "checkpoint.json"
     segments_dir.mkdir(parents=True, exist_ok=True)
 
-    profile = QUALITY_PROFILES[quality]
+    profile = resolve_quality_profile(
+        quality,
+        samples_override=samples_override,
+        resolution_override=resolution_override,
+        engine_override=engine_override,
+    )
     chunks = split_chunks(
         total_frames=project.output.total_frames,
         fps=project.output.fps,
@@ -267,7 +288,11 @@ def render_project_chunked(
                 frame_start=chunk.frame_start,
                 frame_end=chunk.frame_end,
                 output_dir=temp_frames_dir,
+                samples_override=samples_override,
+                resolution_override=resolution_override,
+                engine_override=engine_override,
                 min_free_gb=min_free_gb,
+                repo_root=repo_root,
             )
 
         encode_chunk_with_ffmpeg(

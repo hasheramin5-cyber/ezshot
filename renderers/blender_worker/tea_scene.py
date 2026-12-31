@@ -924,6 +924,7 @@ def _build_steam(
     nt.links.new(drift_scale.outputs["Vector"], warp_add.inputs[1])
 
     mapping = nt.nodes.new("ShaderNodeMapping")
+    mapping.name = "EzShot_SteamMapping"
     mapping.inputs["Location"].default_value = (0.0, 0.0, -at_seconds * 0.40)
     mapping.inputs["Scale"].default_value = (3.1, 3.1, 2.2)
     nt.links.new(warp_add.outputs["Vector"], mapping.inputs["Vector"])
@@ -1396,6 +1397,12 @@ def _configure_render_engine(scene: bpy.types.Scene, profile: dict[str, Any], fp
             scene.cycles.caustics_reflective = True
             scene.cycles.caustics_refractive = True
 
+        # Fixed sampling seed reduces frame-to-frame denoising flicker on slow push-ins.
+        if hasattr(scene.cycles, "use_animated_seed"):
+            scene.cycles.use_animated_seed = False
+        if hasattr(scene.cycles, "seed"):
+            scene.cycles.seed = 42
+
         if profile.get("use_denoising", True):
             scene.cycles.use_denoising = True
             try:
@@ -1414,6 +1421,39 @@ def _configure_render_engine(scene: bpy.types.Scene, profile: dict[str, Any], fp
     scene.render.image_settings.color_depth = "8"
     scene.render.use_motion_blur = bool(profile.get("motion_blur", False))
     scene.render.motion_blur_shutter = 0.5
+
+
+def update_tea_scene_for_time(
+    scene: bpy.types.Scene,
+    project: dict[str, Any],
+    at_seconds: float,
+) -> None:
+    """Update only camera pose and steam drift for frame at_seconds without rebuilding."""
+    cam_cfg = project["camera"]
+    duration = float(project["output"]["duration_seconds"])
+    t = 0.0 if duration <= 0 else max(0.0, min(1.0, at_seconds / duration))
+    ease = t * t * (3.0 - 2.0 * t)
+    p0 = Vector(cam_cfg["start_pos"])
+    p1 = Vector(cam_cfg["end_pos"])
+    pos = p0.lerp(p1, ease)
+    target = Vector(cam_cfg["target"])
+
+    cam_obj = scene.camera
+    if cam_obj is not None:
+        cam_obj.location = pos
+        cam_obj.rotation_euler = (target - pos).to_track_quat("-Z", "Y").to_euler()
+        focus_dist = (target - pos).length + float(cam_cfg["focus_offset_m"])
+        cam_obj.data.dof.focus_distance = max(0.08, focus_dist)
+
+    steam_mat = bpy.data.materials.get("EzShot_SteamMat")
+    if steam_mat and steam_mat.use_nodes and steam_mat.node_tree:
+        mapping = steam_mat.node_tree.nodes.get("EzShot_SteamMapping")
+        if mapping is not None:
+            mapping.inputs["Location"].default_value = (
+                -at_seconds * 0.12,
+                0.0,
+                -at_seconds * 0.40,
+            )
 
 
 def build_tea_scene(

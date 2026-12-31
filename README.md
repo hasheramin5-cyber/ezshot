@@ -26,6 +26,13 @@
   <sub>Real frame rendered by EzShot in Blender Cycles with CC0 Poly Haven assets (1280x720, 48 samples, CPU). See <a href="./CREDITS.md">CREDITS.md</a>.</sub>
 </p>
 
+<p align="center">
+  <a href="https://hasheramin5-cyber.github.io/ezshot/">Website</a> /
+  <a href="./CREDITS.md">Asset Credits</a> /
+  <a href="./PROGRESS.md">Progress</a> /
+  <a href="./ARCHITECTURE.md">Architecture</a>
+</p>
+
 ## Quick Start
 
 Install the external tools once, then verify your machine:
@@ -52,15 +59,17 @@ Available now (on branch `ezshot`):
 - Dual-license core with strict process isolation between Apache 2.0 code and the GPL 3.0 Blender worker.
 - Environment checker (`ezshot doctor`) that confirms Python, `uv`, Git, Blender 5.2 LTS, FFmpeg, disk space, and headless Cycles IPC.
 - Still renderer (`ezshot still`), engine comparison (`cycles`, `cycles_fast`, `eevee`), frame QA (`ezshot inspect`), and chunked encode, verify, delete pipeline.
+- Proven 5-second low-quality motion test (`480x270`, 12 fps, 60 frames, 16m 24s on CPU) saved outside the install folder with external-export guard.
 - CC0 Poly Haven asset fetcher (`ezshot fetch-assets`) with automatic [`CREDITS.md`](./CREDITS.md).
+- Pure three-color brand assets and live website tested at `360px` and `390px` phone widths.
 - Automated tests, AST import-boundary guard, brand/website hygiene tests, and GitHub Actions CI on Ubuntu and Windows.
 
 In progress / planned:
 
-- Low-quality motion test and full 5-second video for Option A (waiting for approval).
+- Chinese dragon (loong) as the new main photorealism benchmark (tea shot remains as a quick pipeline test).
+- Voiceover in English, Urdu, and Hindi, your own recordings, music, and sound effects mixed and synced at 48 kHz.
 - Director presets for weather, acting, physics, color grade, and sound.
-- Offline voiceover in English, Urdu, and Hindi, plus your own recorded voice.
-- Long-video tests up to 60 minutes with resume after crashes.
+- Long-video tests up to 60 minutes with resume after crashes (asking before 30m and 60m).
 - One-step `ezshot setup` that asks permission before installing tools.
 - Marketplace install and agent skill at `.agents/skills/ezshot/SKILL.md`.
 - Reference-video style transfer and existing video editing.
@@ -74,19 +83,23 @@ Describe the video in plain English, let the agent edit readable YAML project fi
 ## Roadmap
 
 1. **M0 (done):** Setup, dual-license foundation, CI, `ezshot doctor`.
-2. **M1 (active):** 5-second tea shot with still approval and speed check.
-3. **M2:** Director controls, presets, CC0 assets, external export folder rule.
-4. **M3:** Frame-locked audio, recorded voice, EN/UR/HI TTS audit, reference-video editing.
+2. **M1 (quick test done):** Tea shot stills, CC0 upgrade, and 5-second chunked motion test.
+3. **M2 (next main benchmark):** Chinese dragon (loong) options, stills, cinematic mist, and motion.
+4. **M3:** Director controls, presets, audio sync, recorded voice, EN/UR/HI TTS samples, and video editing.
 5. **M4:** Caching, resume, low-disk stop, endurance tests (10s to 60m).
 6. **M5:** Agent skill, marketplace package, one-step setup, short docs.
 7. **M6:** Local browser UI and optional cloud GPU plug-ins.
 
+Releases use semantic version tags. Completed milestones publish as pre-releases. A full Latest release is only published after user approval.
+
 See [`ARCHITECTURE.md`](./ARCHITECTURE.md) and [`PROGRESS.md`](./PROGRESS.md) for details.
 
-## Website Preview
+## Website
 
-A static three-color site lives in [`docs/index.html`](./docs/index.html) (`#000000`, `#FFFFFF`, `#FF0000`).
-It is not published yet while this repository is private. Preview locally:
+Live site (GitHub Pages from `docs/` on branch `ezshot`):
+[hasheramin5-cyber.github.io/ezshot](https://hasheramin5-cyber.github.io/ezshot/)
+
+Preview locally:
 
 ```powershell
 python -m http.server 8000 --directory docs

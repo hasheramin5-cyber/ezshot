@@ -194,15 +194,36 @@ def benchmark(
 def render(
     project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
     export_dir: Annotated[
-        Path, typer.Option("--export", help="Export folder for finished video.")
+        Path, typer.Option("--export", help="Export folder outside the EzShot install folder.")
     ] = ...,  # type: ignore[assignment]
     quality: Annotated[
         QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
     ] = "draft",
+    engine: Annotated[
+        RenderEngine | None,
+        typer.Option("--engine", help="Override render engine: cycles, cycles_fast, or eevee."),
+    ] = None,
+    samples: Annotated[
+        int | None, typer.Option("--samples", help="Override Cycles sample count.")
+    ] = None,
+    width: Annotated[int | None, typer.Option("--width", help="Override video width.")] = None,
+    height: Annotated[int | None, typer.Option("--height", help="Override video height.")] = None,
+    fps: Annotated[int | None, typer.Option("--fps", help="Override output frame rate.")] = None,
 ) -> None:
     """Render project chunk-by-chunk (encode, verify, delete temp frames, assemble)."""
-    project = load_project(project_file)
-    final_mp4 = render_project_chunked(project, export_dir=export_dir, quality=quality)
+    overrides = [f"output.fps={fps}"] if fps is not None else None
+    project = load_project(project_file, overrides=overrides)
+    if (width is None) != (height is None):
+        raise typer.BadParameter("Provide both --width and --height together.")
+    res_override = (width, height) if width is not None and height is not None else None
+    final_mp4 = render_project_chunked(
+        project,
+        export_dir=export_dir,
+        quality=quality,
+        samples_override=samples,
+        resolution_override=res_override,
+        engine_override=engine,
+    )
     typer.echo(f"Finished video written to {final_mp4}")
 
 

@@ -5,30 +5,27 @@
 - **Milestone 0 (PR #1, merged into `ezshot`):**
   - Installed and verified Blender `5.2.3 LTS` and FFmpeg/ffprobe `9.1` (`GPL-3.0`).
   - Dual-license boundary enforced in CI (`Apache-2.0` core vs `GPL-3.0-or-later` `renderers/blender_worker/`).
-  - `ezshot doctor --probe-blender` passed on Windows 11 laptop.
-- **Task 1: Brand and README (PR #3, merged into `ezshot`):**
-  - Saved original logo at `assets/ezshot-logo-original.png`.
-  - Traced light and dark pure three-color SVG logos (`#000000`, `#FFFFFF`, `#FF0000`) plus 4 flat square badges.
-  - Rewrote short clean `README.md` and added `AGENTS.md` requiring README and website updates on every new feature PR.
-- **Task 2: Website Preview (PR #4, merged into `ezshot`):**
-  - Built static minimal three-color interactive website in `docs/` with film slate header, theme invert toggle, scroll timeline, before/after slider, preset switcher, copy buttons, and LIVE vs PLANNED cards.
-  - Added `tests/test_website_hygiene.py` blocking grey colors, gradients, secrets, personal paths, and em/en dashes.
-  - Kept repository private and GitHub Pages unpublished.
-- **Task 3: Option A CC0 Realism Upgrade (branch `feat/option-a-realism`):**
-  - Brought forward Milestone 1 core pipeline (`quality`, `project`, `inspect_frame`, `renderer`, `chunk_pipeline`, `cli`) and `cycles`/`cycles_fast`/`eevee` comparison modes.
-  - Added `src/ezshot/assets_manager.py` and `ezshot fetch-assets` to download verified `CC0-1.0` assets from Poly Haven and write `CREDITS.md`.
-  - Upgraded `renderers/blender_worker/tea_scene.py` with `brown_planks_09` 2K photo wood and faint cup-ring wear, `comfy_cafe` 2K interior HDRI, `clay_plaster` wall, `ceramic_vase_02` and `potted_plant_02` background props, sculpted concave stainless-steel teaspoon, and organically curling steam wisps.
-  - Rendered and inspected `exports/m1_stills/option_a_cc0_real.png` (`1280x720`, 48 samples, `195.97s`, QA PASS, `clipped_white=2.01%`, `crushed_black=0.01%`, 0 warnings).
-  - Synced `README.md` sample image and `docs/` before/after slider, preset card, and LIVE status in the same pull request.
+- **Task 1: Brand and README (PR #3, merged):** Pure `#000000`, `#FFFFFF`, `#FF0000` vector logos, 4 badges, clean `README.md`, and `AGENTS.md`.
+- **Task 2: Website (PR #4, merged):** Minimal three-color interactive site in `docs/` with hygiene checks for secrets, personal paths, colors, and dashes.
+- **Task 3: Option A CC0 Realism (PR #5, merged):** Poly Haven `CC0-1.0` photo wood, cafe HDRI, clay plaster wall, ceramic vase, potted plant, sculpted concave spoon, curling steam, and `CREDITS.md`.
+- **Motion test and public launch readiness (branch `feat/motion-test-and-launch`):**
+  - Optimized chunk rendering to build the scene once per chunk with fixed seed `42` and update only camera pose and steam drift per frame.
+  - Added external export folder guard (`ensure_external_export_dir`) blocking writes inside the EzShot installation folder.
+  - Rendered and verified a real 5-second low-quality tea motion test outside the install folder (`480x270`, 12 samples, 12 fps, 60 frames, 2 verified chunks, `h264`, `262 KB`, `984.45s` / 16m 24s on CPU, temp chunk PNGs deleted after `ffprobe` verification).
+  - Measured frame-to-frame luminance delta: average `0.00046`, max `0.00134` at chunk seam `frame 29 -> 30` (smooth slow push-in, low flicker).
+  - Tested website at real phone widths via Chrome CDP: `360x800` (`overflow: 0`) and `390x844` (`overflow: 0`).
+  - Full git history scan across all branches found zero real secrets, zero private emails (only GitHub noreply), and zero personal paths (only test regex patterns).
+  - Checked `feat/m1-tea-shot`: left untouched and not merged again; all its pipeline code is already in `ezshot`, and its 5 product requirements were added to `ARCHITECTURE.md`.
+  - Updated `ARCHITECTURE.md` and `AGENTS.md` with the Chinese dragon (loong) main benchmark, voice goals, and semantic pre-release policy.
 
 ## Next
 
-- Wait for user review of the new Option A still beside the old one.
-- After approval: render a small low-quality motion test to check camera push-in, steam motion, and flicker, then share a real time estimate before the full 5-second video.
-- Wait for user approval before making the repository public or publishing GitHub Pages.
+- Publish public repository, GitHub Pages from `docs/` on `ezshot`, and pre-release `v0.1.0-alpha.1`.
+- Wait for user choice on the **Chinese dragon (loong)** main benchmark path (licensed 3D model, AI 3D generation, procedural code, AI video, or hybrid) before creating dragon stills.
+- Wait for permission before installing offline TTS packages (`piper-tts` / `kokoro`) to generate English, Urdu, and Hindi voice samples.
 
 ## Problems
 
-- CPU rendering on this laptop (Intel i7-1355U, integrated UHD graphics, 8 GB RAM) takes ~3.3 minutes per 1280x720 `cycles_fast` 48-sample frame.
-- Minor visual notes on new Option A still: left ceramic vase is bright near the frame edge, tea color leans copper-orange in strong HDRI backlight (can raise absorption density), and potted plant foliage sits mostly above the frame while the terracotta pot fills the bokeh.
-- I have only read about the Blood and Bloodshot launch videos and have not watched them.
+- At `480x270` and 12 samples with OpenImageDenoise, the faint curling steam wisps in the tea motion test become very subtle and hard to read in individual frames.
+- Local CPU speed (`16.41s/frame` at `480x270` 12 spp; `195.97s/frame` at `1280x720` 48 spp) makes long photorealistic dragon renders impractical on this laptop without optimization or an optional cloud GPU.
+- Old procedural tea Option A notes still apply to the quick test scene (bright vase on far left, copper-orange tea tone, plant pot visible more than leaves).

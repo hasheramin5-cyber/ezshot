@@ -72,18 +72,50 @@ To respect Blender's GPL requirements honestly and unambiguously:
   geometry, frame/timecode overlay, periodic audio sync markers) and require
   explicit user approval after reviewing real benchmark estimates.
 
-## 4. Planned Milestone Order
+## 4. Product Requirements
 
-- **M0:** Verified setup (Blender 5.2.3 LTS + FFmpeg 9.1), dual-license split,
-  CI, `ezshot doctor --probe-blender`.
-- **M1:** 5-second photorealistic tea shot (still approval -> benchmark ->
-  video approval).
-- **M2:** Full director controls, presets, CC0 asset & `CREDITS.md` manager.
-- **M3:** 48 kHz audio sync engine, recorded voice, EN/UR/HI offline TTS audit
-  and listening samples.
-- **M4:** Full caching, crash/resume tests, low-disk stop test, 10s/1m/5m/30m/60m
-  endurance tests (asking before 30m & 60m).
-- **M5:** AI agent skill (`.agents/skills/ezshot/SKILL.md`), `ezshot catalog`,
-  examples, one-step setup, docs.
-- **M6:** Simple local browser UI (`ezshot ui`) and optional cloud GPU plug-in
-  boundary.
+1. **Marketplace install and any-agent workflow:** Users install EzShot from a
+   marketplace, connect any AI agent (via `.agents/skills/ezshot/SKILL.md`), and
+   ask for a video in plain words.
+2. **External Export Folder rule:** Before rendering any video, EzShot asks
+   where to save it and refuses to save user videos inside the EzShot
+   installation folder.
+3. **One-step setup with permission:** `ezshot setup` checks missing tools
+   (exact versions, download sizes, licenses), asks explicit permission, and
+   installs only what is approved.
+4. **Reference-video style and existing video editing:** Users can provide a
+   reference video to guide pacing, lighting, and style with their own text,
+   logo, voice, or footage, and can edit existing videos (cut, trim, re-grade,
+   captions, logos, voiceover, music, shot swaps).
+5. **Short, clean, simple documentation:** Keep user-facing docs concise and
+   readable for non-coders.
+
+## 5. Main Benchmark and Voice Direction
+
+- **Main benchmark (Chinese dragon / loong):** Long serpentine body, detailed
+  scales, flowing whiskers, antlers, mane, claws, cinematic light, mist, and
+  movement. Stills come before any animation, with honest notes on what looks
+  fake. The glass cup of tea remains as a quick pipeline test.
+- **Voice and audio:** Every video can include voiceover in English, Urdu, and
+  Hindi, the user's own recordings, music, and sound effects mixed and synced
+  at 48 kHz. Users hear short samples before choosing a default voice engine.
+- **Releases:** Semantic version tags with clear release notes. Publish a
+  pre-release when a milestone is complete and tested. Publish a full Latest
+  release only at a major stable point after asking the user first.
+
+## 6. Planned Milestone Order
+
+- **M0 (done):** Verified setup (Blender 5.2.3 LTS + FFmpeg 9.1), dual-license
+  split, CI, `ezshot doctor`.
+- **M1 (quick test):** Tea shot stills, CC0 realism upgrade, and 5-second low
+  quality chunked motion test.
+- **M2 (main benchmark):** Chinese dragon (loong) chosen path, stills approved,
+  cinematic lighting, mist, and motion test.
+- **M3:** Director controls, presets, external export folder checks, audio
+  mixing, recorded voice, EN/UR/HI TTS samples, and reference-video editing.
+- **M4:** Caching, crash/resume tests, low-disk stop test, endurance tests
+  from 10 seconds to 60 minutes (asking before 30m and 60m).
+- **M5:** Agent skill (`.agents/skills/ezshot/SKILL.md`), marketplace package,
+  one-step `ezshot setup` with permission, `ezshot catalog`, and short docs.
+- **M6:** Local browser UI (`ezshot ui`) and optional cloud GPU or AI video
+  plug-ins (disabled by default; user approves before any cost).
