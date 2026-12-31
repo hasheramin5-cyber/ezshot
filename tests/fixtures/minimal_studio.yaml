@@ -1,0 +1,64 @@
+name: minimal_studio_fixture
+description: Minimal general scene fixture for automated tests.
+
+output:
+  fps: 24
+  duration_seconds: 2.0
+  aspect_ratio: "16:9"
+  chunk_seconds: 1.0
+
+camera:
+  lens_mm: 50.0
+  f_stop: 2.8
+  start_pos: [0.0, -4.0, 1.4]
+  end_pos: [0.2, -3.5, 1.3]
+  target: [0.0, 0.0, 0.6]
+
+scene:
+  world:
+    sky_preset: studio
+    background_strength: 0.25
+  materials:
+    - id: dark_stone
+      kind: procedural_stone
+      base_color: [0.08, 0.08, 0.09]
+      secondary_color: [0.16, 0.16, 0.18]
+      roughness: 0.55
+    - id: brushed_gold
+      kind: metal
+      base_color: [0.85, 0.65, 0.28]
+      metallic: 1.0
+      roughness: 0.22
+  objects:
+    - id: floor
+      kind: plane
+      size: 12.0
+      location: [0.0, 0.0, 0.0]
+      material: dark_stone
+    - id: hero_sphere
+      kind: sphere
+      radius: 0.5
+      location: [0.0, 0.0, 0.5]
+      material: brushed_gold
+  lights:
+    - id: key_light
+      kind: area
+      location: [2.5, -2.0, 3.0]
+      target: [0.0, 0.0, 0.5]
+      energy: 180.0
+      temp_k: 3800.0
+      size_m: 1.4
+  overlays:
+    - id: title
+      text: "EZSHOT"
+      start_s: 0.2
+      end_s: 1.8
+      position: bottom
+      font_size: 40
+      color: "#FFFFFF"
+      bg_color: "#000000"
+
+grade:
+  view_transform: AgX
+  look: "AgX - Medium High Contrast"
+  exposure: 0.0

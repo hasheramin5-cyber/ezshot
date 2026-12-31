@@ -2,6 +2,14 @@
 
 ## Done
 
+- **General scene system and agent skill (branch `feat/general-scene-and-skill`):**
+  - Replaced tea-only schema/worker with general `src/ezshot/scene.py` (Apache-2.0) and `renderers/blender_worker/scene_builder.py` (GPL-3.0-or-later).
+  - Added 2D Pillow/FFmpeg overlay compositor (`src/ezshot/overlays.py`), `ezshot catalog`, `ezshot validate`, generalized `ezshot fetch-asset`, interactive external export prompt, and `.agents/skills/ezshot/SKILL.md`.
+  - Verified with 3 distinct fresh-agent video requests saved outside the repo (`480x270`, 8 fps, 12 frames, 1.50s each, `ffprobe` and `ezshot inspect` passed):
+    - `monolith`: still `3.96s`, MP4 `28.14s` (`64,739` bytes).
+    - `neon_alley`: still `8.88s`, MP4 `116.49s` (`106,772` bytes).
+    - `planet_orbit`: still `1.98s`, MP4 `20.92s` (`76,093` bytes).
+  - Documented 3 schema hints (`keyframe.t`, `scatter_bounds` 2-corner list, `grade.glare_mix` range `0.0` to `0.5`) after the fresh-agent test surfaced them.
 - **Repo automation and clean-slate site (branch `feat/repo-automation-and-clean-site`):**
   - Added monthly `.github/dependabot.yml` (`uv` and `github-actions`, targeting `ezshot`) and `.coderabbit.yaml`.
   - Removed `examples/`, `assets/sample-tea-option-a.png`, and `docs/assets/renders/`. Moved the unit test fixture into `tests/fixtures/`.

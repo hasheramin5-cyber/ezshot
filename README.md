@@ -56,15 +56,16 @@ Show me a still frame first and ask where to save the video.
 
 Available now on branch `ezshot`:
 
+- General declarative scene system (`src/ezshot/scene.py` and `renderers/blender_worker/scene_builder.py`) supporting primitives, curve tubes, 3D text, external `.glb`/`.gltf`/`.obj`/`.fbx` models, scatter particles, PBR/procedural/volume materials, HDRI/sky/fog worlds, keyframed animation, and crisp 2D overlays.
+- Agent skill at [`.agents/skills/ezshot/SKILL.md`](./.agents/skills/ezshot/SKILL.md) with `ezshot catalog` and `ezshot validate`, verified with 3 distinct fresh-agent video requests (`monolith`, `neon_alley`, `planet_orbit`).
 - Dual-license isolation: Apache 2.0 core never imports Blender; GPL-3.0-or-later worker runs as a separate subprocess via JSON.
 - Environment checker (`ezshot doctor`) for Python, `uv`, Git, Blender 5.2 LTS, FFmpeg, disk floor, licenses, and headless Cycles readiness.
-- Chunked render pipeline: encode, verify with `ffprobe`, delete temp frames, resume after crashes, and block saving inside the EzShot folder.
-- Automated frame QA (`ezshot inspect`), still renderer (`ezshot still`), engine comparison, and CC0 Poly Haven asset fetcher with [`CREDITS.md`](./CREDITS.md).
+- Chunked render pipeline: encode, verify with `ffprobe`, delete temp frames, resume after crashes, and block saving inside the EzShot folder (prompts interactively when `--export` is omitted).
+- Automated frame QA (`ezshot inspect`), still renderer (`ezshot still`), engine comparison, and CC0 Poly Haven asset fetcher (`ezshot fetch-asset`) with [`CREDITS.md`](./CREDITS.md).
 - Monthly Dependabot updates, CodeRabbit review config, pure black/white/red website, and Ubuntu/Windows GitHub Actions CI.
 
 Next up:
 
-- General scene system for any video type and `.agents/skills/ezshot/SKILL.md`.
 - Auto GPU detection (`OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL`) with CPU fallback and faster chunk rendering.
 - Offline voiceover (English, Hindi, and Urdu audit), recorded voice, music ducking, SFX, and 48 kHz audio sync.
 - Hyperrealistic Chinese dragon (loong) benchmark stills and final 5 second video.

@@ -9,27 +9,28 @@ import pytest
 
 from ezshot.project import load_project
 
-EXAMPLE_PROJECT = (
-    Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "legacy_tea_option_a.yaml"
-)
+EXAMPLE_PROJECT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "minimal_studio.yaml"
 
 
-def test_load_example_tea_project() -> None:
+def test_load_general_studio_project() -> None:
     project = load_project(EXAMPLE_PROJECT)
-    assert project.name == "tea_option_a_golden_backlight"
+    assert project.name == "minimal_studio_fixture"
     assert project.output.fps == 24
-    assert project.output.total_frames == 120
-    assert project.camera.lens_mm == 85.0
+    assert project.output.total_frames == 48
+    assert project.camera.lens_mm == 50.0
+    assert len(project.scene.objects) == 2
+    assert len(project.scene.lights) == 1
+    assert len(project.scene.overlays) == 1
 
 
 def test_load_project_applies_dotted_overrides() -> None:
     project = load_project(
         EXAMPLE_PROJECT,
-        overrides=["camera.lens_mm=50", "lighting.key_temp_k=3200", "scene.show_spoon=false"],
+        overrides=["camera.lens_mm=85", "grade.exposure=0.5", "output.fps=12"],
     )
-    assert project.camera.lens_mm == 50.0
-    assert project.lighting.key_temp_k == 3200.0
-    assert project.scene.show_spoon is False
+    assert project.camera.lens_mm == 85.0
+    assert project.grade.exposure == 0.5
+    assert project.output.fps == 12
 
 
 def test_load_project_rejects_unknown_override_key() -> None:

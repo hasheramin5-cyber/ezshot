@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
 from typer.testing import CliRunner
@@ -13,6 +14,7 @@ from ezshot.config import PinnedVersions
 from ezshot.doctor import CheckResult, DoctorReport, SystemSpecs
 
 runner = CliRunner()
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_studio.yaml"
 
 
 def test_cli_version() -> None:
@@ -20,6 +22,17 @@ def test_cli_version() -> None:
     assert result.exit_code == 0
     assert f"ezshot {__version__}" in result.output
     assert "blender=5.2.x LTS" in result.output
+
+
+def test_cli_catalog_and_validate() -> None:
+    cat_res = runner.invoke(cli.app, ["catalog", "--json"])
+    assert cat_res.exit_code == 0
+    payload = json.loads(cat_res.output)
+    assert payload["schema_version"] == "2.0"
+
+    val_res = runner.invoke(cli.app, ["validate", str(FIXTURE)])
+    assert val_res.exit_code == 0
+    assert "VALID minimal_studio_fixture" in val_res.output
 
 
 def test_cli_doctor_json_pass(monkeypatch: pytest.MonkeyPatch) -> None:
