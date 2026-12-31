@@ -54,15 +54,23 @@ package metadata.
 | `pytest` | `8.4.2` | `MIT` |
 | `ruff` | `0.17.8` | `MIT` |
 
-## Voice Models (Milestone 3 Audit Required)
+## Voice Engines and Models (Audited)
 
-None installed in Milestone 0. Before adopting any offline TTS engine for
-English, Urdu, or Hindi, EzShot will audit and record the license of:
+Optional extra installed only via `uv sync --dev --extra voice` (kept out of
+base installs and CI so core stays lightweight).
 
-- Engine source code (and any GPL speech frontend such as `espeak-ng`, which
-  would require separate-process isolation if used)
-- Each voice model's trained weight license
-- Each underlying training dataset's license (excluding non-commercial defaults)
+| Component | Version / ID | License | Commercial-Safe? | Notes |
+| --- | --- | --- | --- | --- |
+| `sherpa-onnx` + `sherpa-onnx-core` | `2.0.4` | `Apache-2.0` | Yes | Local offline ONNX TTS runtime (optional extra) |
+| Kokoro-82M (`kokoro-int8-multi-lang-v1_0`) | `v1.0` | `Apache-2.0` | Yes | English (`af_heart`, `am_michael`) and Hindi (`hf_alpha`, `hm_omega`) weights; archive includes `espeak-ng-data` (`GPL-3.0-or-later` data files) |
+| `ur_PK-fasih-medium` | `v2` (2026) | `MIT` model card | No (caveat) | v1 was initialized from `hi_IN-rohan-medium` (IIT Madras Indic TTS, no resale). Offered only as a preview; use recorded Urdu audio for commercial work. |
+| Piper `hi_IN-pratham` / `hi_IN-priyamvada` | N/A (not used) | `CC BY-NC-SA 4.0` | No | Audited and excluded in favor of Kokoro Hindi |
+| Piper `en_US-lessac-medium` | N/A (not used) | Blizzard 2013 research terms | No | Audited and excluded in favor of Kokoro English |
+| Meta MMS Urdu (`facebook/mms-tts-urd`) | N/A (not used) | `CC-BY-NC-4.0` | No | Audited and excluded |
+
+Honest Urdu finding: no fully clean commercial-safe offline Urdu TTS voice was
+verified during this audit. User-recorded Urdu audio works with full 48 kHz
+mixing, music auto-ducking, loudness normalization, and MP4 sync.
 
 ## 3D Models, HDRIs, Textures, and Audio Assets
 

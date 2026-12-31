@@ -2,6 +2,12 @@
 
 ## Done
 
+- **Voice, audio mixing, and 48 kHz sync (branch `feat/voice-and-audio`):**
+  - Added optional `voice` extra (`sherpa-onnx 2.0.4`, Apache-2.0) in `pyproject.toml` so base installs and CI remain lightweight.
+  - Added `src/ezshot/audio.py` (48 kHz stereo mixer, smooth `-10 dB` music ducking under voice, BS.1770 `loudnorm`, MP4 mux, `ffprobe` sync check), `src/ezshot/phonemize.py` (pure-Python Apache-2.0 Devanagari and Urdu rule-based IPA), and `src/ezshot/voice.py` (`ezshot voices`, `ezshot speak`).
+  - Wired automatic audio mixing and muxing into `render_project_chunked()` when `scene.audio` is non-empty.
+  - Audited voice licenses in `THIRD_PARTY_LICENSES.md`: English and Hindi use Apache-2.0 Kokoro-82M; no fully clean commercial-safe offline Urdu TTS voice was verified (`ur_PK-fasih-medium` carries an MIT model card but its v1 base initialized from `hi_IN-rohan-medium`, IIT Madras Indic TTS no resale; Meta MMS Urdu is `CC-BY-NC-4.0`). User-recorded Urdu audio works with full mixing and sync.
+  - Generated real 48 kHz samples outside the repo: `sample_en.wav` (`5.43s`), `sample_hi.wav` (`6.92s`), `sample_ur_fasih_caveat.wav` (`3.40s`), and `sample_mixed_sync_demo.mp4` (`delta_s=0.055s`).
 - **Auto GPU detection and speed optimization (branch `feat/gpu-and-speed`):**
   - Added `renderers/blender_worker/device_manager.py` (GPL-3.0-or-later) checking `OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL` in priority order with CPU fallback, plus `--device auto|gpu|cpu` CLI flag and device reporting in `doctor --probe-blender`.
   - Enabled Cycles `use_persistent_data` in chunk renders, `use_light_tree`, `adaptive_min_samples`, `auto_scrambling_distance`, and `volume_step_rate` tuning, plus FFmpeg `-preset fast` for draft chunks.

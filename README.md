@@ -57,6 +57,8 @@ Show me a still frame first and ask where to save the video.
 Available now on branch `ezshot`:
 
 - General declarative scene system (`src/ezshot/scene.py` and `renderers/blender_worker/scene_builder.py`) supporting primitives, curve tubes, 3D text, external `.glb`/`.gltf`/`.obj`/`.fbx` models, scatter particles, PBR/procedural/volume materials, HDRI/sky/fog worlds, keyframed animation, and crisp 2D overlays.
+- 48 kHz audio mixer (`src/ezshot/audio.py`) supporting TTS, user recordings, music with automatic `-10 dB` ducking under voice, SFX cues, BS.1770 loudness normalization, and synced MP4 muxing verified by `ffprobe`.
+- Optional offline TTS (`uv sync --dev --extra voice`, `sherpa-onnx` Apache 2.0) with `ezshot voices` and `ezshot speak`: Apache 2.0 Kokoro-82M for English and Hindi. No fully clean commercial-safe offline Urdu TTS voice was verified (see [`THIRD_PARTY_LICENSES.md`](./THIRD_PARTY_LICENSES.md)); user-recorded Urdu audio works with full mixing and sync.
 - Auto GPU detection (`OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL`) with CPU fallback, Cycles persistent data in chunk renders, light tree, adaptive sampling, and SHA-256 content-hash chunk caching.
 - Measured on CPU laptop (`1280x720`, 36 spp): Cycles render dropped from `22.47s` to `14.72s` (`1.53x` faster, `30.7%` faster wall time) at `59.31 dB` PSNR parity. Blender accounts for `99.0%` of total time, so Python orchestration was kept simple rather than rewritten in Rust/C++.
 - Agent skill at [`.agents/skills/ezshot/SKILL.md`](./.agents/skills/ezshot/SKILL.md) with `ezshot catalog` and `ezshot validate`, verified with 3 distinct fresh-agent video requests (`monolith`, `neon_alley`, `planet_orbit`).
@@ -68,7 +70,6 @@ Available now on branch `ezshot`:
 
 Next up:
 
-- Offline voiceover (English, Hindi, and Urdu audit), recorded voice, music ducking, SFX, and 48 kHz audio sync.
 - Hyperrealistic Chinese dragon (loong) benchmark stills and final 5 second video.
 
 ## Website
