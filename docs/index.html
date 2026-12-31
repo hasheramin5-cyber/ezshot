@@ -16,10 +16,9 @@
       </div>
       <div class="timeline-markers">
         <a href="#slate" class="tm active" data-section="slate">00:00 SLATE</a>
-        <a href="#compare" class="tm" data-section="compare">00:01 DIFF</a>
-        <a href="#presets" class="tm" data-section="presets">00:02 SHOT</a>
+        <a href="#showcase" class="tm" data-section="showcase">00:01 FILM</a>
+        <a href="#start" class="tm" data-section="start">00:02 START</a>
         <a href="#status" class="tm" data-section="status">00:03 STATE</a>
-        <a href="#start" class="tm" data-section="start">00:04 START</a>
         <span class="tm-clock" id="timecode">00:00:00:00</span>
       </div>
     </div>
@@ -29,8 +28,8 @@
     <header id="slate" class="slate-header">
       <div class="slate-strip" aria-label="Film slate metadata">
         <div class="slate-cell"><span class="label">PROD</span><strong>EZSHOT</strong></div>
-        <div class="slate-cell"><span class="label">ROLL</span><strong>01</strong></div>
-        <div class="slate-cell"><span class="label">SCENE</span><strong>01A</strong></div>
+        <div class="slate-cell"><span class="label">ROLL</span><strong>02</strong></div>
+        <div class="slate-cell"><span class="label">BRANCH</span><strong>EZSHOT</strong></div>
         <div class="slate-cell"><span class="label">RATE</span><strong>24 FPS</strong></div>
         <div class="slate-cell"><span class="label">FRAME</span><strong>16:9</strong></div>
         <div class="slate-cell slate-action">
@@ -42,205 +41,70 @@
       </div>
 
       <div class="hero">
-        <img
-          id="brand-logo"
-          class="brand-logo"
-          src="./assets/ezshot-logo-light.svg"
-          data-light="./assets/ezshot-logo-light.svg"
-          data-dark="./assets/ezshot-logo-dark.svg"
-          alt="EZSHOT 简单"
-        >
+        <div class="logo-stage">
+          <img
+            id="brand-logo"
+            class="brand-logo"
+            src="./assets/ezshot-logo-original.png"
+            alt="EZSHOT 简单"
+          >
+        </div>
         <p class="subtitle">
-          Open, code-first film studio for any AI agent. Describe a shot, pick an export folder, render real video.
+          Open, code-first film studio for any AI agent. Describe a video in plain words, pick an export folder, render real footage.
         </p>
         <div class="hero-links">
           <a class="btn-primary" href="#start">QUICK START</a>
-          <a class="btn-mono" href="#presets">VIEW PRESETS</a>
+          <a class="btn-mono" href="#showcase">SHOWCASE</a>
           <a class="btn-mono" href="https://github.com/hasheramin5-cyber/ezshot">SOURCE</a>
         </div>
       </div>
 
       <div class="notice">
-        <span class="tag-live">LIVE</span>
-        Static site published from <code>docs/</code> on branch <code>ezshot</code>. All frames shown below are real renders from Blender 5.2.3 LTS on CPU. Tested at 360px and 390px phone widths with zero overflow.
+        <span class="tag-red">STATUS</span>
+        Only final approved videos are shown on this site. Sample media stays empty until the Chinese dragon (loong) benchmark film is approved.
       </div>
     </header>
 
     <main>
-      <section id="compare" class="block">
+      <section id="showcase" class="block">
         <div class="section-head">
-          <h2>01 / Before and After</h2>
-          <div class="switch-row" role="tablist" aria-label="Comparison pairs">
-            <button type="button" class="tab-btn active" data-pair="proc_vs_cc0">OLD VS CC0 REAL</button>
-            <button type="button" class="tab-btn" data-pair="draft_vs_final">DRAFT V1 VS 96 SPP</button>
-            <button type="button" class="tab-btn" data-pair="eevee_vs_cycles">EEVEE VS CYCLES FAST</button>
-          </div>
+          <h2><span class="sec-num">01 /</span> Showcase</h2>
+          <span class="tag-planned">AWAITING FINAL VIDEO</span>
         </div>
 
-        <p id="compare-caption" class="lead">
-          Same Option A shot (1280x720). Upgraded from procedural wood and empty wall to CC0 Poly Haven photo wood, cafe HDRI, plaster wall, real props, sculpted concave spoon, and curling steam.
-        </p>
-
-        <div class="slider-frame" id="slider-frame">
-          <img
-            id="compare-after"
-            src="./assets/renders/option_a_cc0_real.png"
-            alt="Upgraded Option A with CC0 textures, HDRI, props, and sculpted spoon"
-            draggable="false"
-          >
-          <div class="slider-before" id="slider-before">
-            <img
-              id="compare-before"
-              src="./assets/renders/option_a_golden_backlight.png"
-              alt="Earlier procedural Option A tea still"
-              draggable="false"
-            >
+        <div class="video-stage" role="region" aria-label="Final showcase video slot">
+          <div class="video-stage-inner">
+            <span class="rec-indicator"><span class="rec-dot" aria-hidden="true"></span> 16:9 MASTER SLOT</span>
+            <p class="stage-title">No sample media published yet.</p>
+            <p class="stage-copy">
+              Drafts, still tests, and comparisons are kept off this page. When the final Chinese dragon (loong) film is approved, its MP4 will play right here.
+            </p>
+            <a class="btn-red-outline" href="https://github.com/hasheramin5-cyber/ezshot/releases">VIEW PRE-RELEASES</a>
           </div>
-          <div class="slider-line" id="slider-line" aria-hidden="true">
-            <span class="slider-knob"></span>
-          </div>
-          <span class="frame-badge badge-left" id="label-before">OLD PROCEDURAL (272.7s)</span>
-          <span class="frame-badge badge-right" id="label-after">NEW CC0 REAL (196.0s)</span>
-          <input
-            type="range"
-            id="compare-range"
-            class="slider-input"
-            min="0"
-            max="100"
-            value="50"
-            aria-label="Drag to compare before and after render"
-          >
-        </div>
-
-        <div class="spec-grid three-col">
-          <div class="spec-box">
-            <span class="label">CYCLES 96 SPP</span>
-            <strong>272.72s</strong>
-            <span class="meta">Caustics on. Cleanest glass, tea, and steam.</span>
-          </div>
-          <div class="spec-box accent-top">
-            <span class="label">CYCLES FAST 36 SPP</span>
-            <strong>110.83s</strong>
-            <span class="meta">2.46x faster. Nearly identical still quality.</span>
-          </div>
-          <div class="spec-box">
-            <span class="label">EEVEE RAYTRACED</span>
-            <strong>92.94s</strong>
-            <span class="meta">Nested glass and tea render opaque black.</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="presets" class="block">
-        <div class="section-head">
-          <h2>02 / Camera and Light Presets</h2>
-          <div class="switch-row" role="tablist" aria-label="Tea shot presets">
-            <button type="button" class="tab-btn active" data-preset="a">OPTION A</button>
-            <button type="button" class="tab-btn" data-preset="b">OPTION B</button>
-            <button type="button" class="tab-btn" data-preset="c">OPTION C</button>
-          </div>
-        </div>
-
-        <div class="preset-layout">
-          <figure class="preset-media">
-            <img
-              id="preset-img"
-              src="./assets/renders/option_a_cc0_real.png"
-              alt="Option A golden backlight tea render with CC0 assets"
-            >
-            <figcaption id="preset-note">
-              85mm telephoto, f/2.2, warm 3600K 3/4 backlight with CC0 cafe HDRI, photo wood, real props, and sculpted spoon.
-            </figcaption>
-          </figure>
-
-          <div class="preset-side">
-            <table class="spec-table">
-              <tbody>
-                <tr><th>LENS</th><td id="preset-lens">85mm, f/2.2</td></tr>
-                <tr><th>KEY LIGHT</th><td id="preset-light">3600K, 56W, 146 deg</td></tr>
-                <tr><th>WOOD</th><td id="preset-wood">brown_planks_09 (CC0 2K)</td></tr>
-                <tr><th>CPU TIME</th><td id="preset-time">195.97s (1280x720, 48 spp)</td></tr>
-                <tr><th>QA</th><td id="preset-qa">PASS, clipped 2.01%</td></tr>
-              </tbody>
-            </table>
-
-            <div class="code-box">
-              <div class="code-head">
-                <span id="preset-file">examples/tea_shot/option_a_golden_backlight.yaml</span>
-                <button type="button" class="copy-btn" data-copy-target="preset-yaml">COPY</button>
-              </div>
-              <pre><code id="preset-yaml">camera:
-  lens_mm: 85.0
-  f_stop: 2.2
-lighting:
-  preset: golden_backlight
-  key_temp_k: 3600.0
-  key_energy: 56.0
-scene:
-  wood_tone: walnut
-  tea_absorption_density: 92.0</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="status" class="block">
-        <div class="section-head">
-          <h2>03 / Live vs Planned</h2>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-card">
-            <span class="tag-live">LIVE</span>
-            <h3>Dual-License Boundary</h3>
-            <p>Apache 2.0 core never imports Blender. GPL 3.0 worker runs as a separate subprocess exchanging JSON files. Enforced by CI.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-live">LIVE</span>
-            <h3>Doctor and Subprocess Probe</h3>
-            <p>Checks Python, uv, Git, Blender 5.2 LTS, FFmpeg 9.1, disk floor, licenses, and live headless Cycles readiness.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-live">LIVE</span>
-            <h3>Multi-Platform CI</h3>
-            <p>Automated lint, format, unit tests, and license checks run on Ubuntu and Windows for branch <code>ezshot</code>.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-live">LIVE</span>
-            <h3>CC0 Realism Upgrade</h3>
-            <p>Uses Poly Haven CC0 photo wood, cafe HDRI, clay plaster wall, and background props with recorded credits in <code>CREDITS.md</code>.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-live">LIVE</span>
-            <h3>External Export Folder</h3>
-            <p>Refuses to save user videos inside the EzShot install folder. Exported MP4s write cleanly to your chosen folder.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-planned">PLANNED</span>
-            <h3>Chinese Dragon Benchmark</h3>
-            <p>New main photorealism benchmark: serpentine loong, detailed scales, flowing whiskers, antlers, mane, claws, mist, and motion.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-planned">PLANNED</span>
-            <h3>Reference Style and Editing</h3>
-            <p>Match pacing and look from a reference video using your own text, logo, voice, or footage. Edit existing clips.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-planned">PLANNED</span>
-            <h3>Audio and EN / UR / HI Voice</h3>
-            <p>Frame-locked 48 kHz audio, your own recorded voice, music, SFX, and TTS samples before choosing an engine.</p>
-          </article>
-          <article class="feature-card">
-            <span class="tag-live">LIVE</span>
-            <h3>Chunked 5s Motion Test</h3>
-            <p>Encode, verify with ffprobe, and delete temp PNGs per chunk. Proven on 60 frames (480x270, 12 fps, 16m 24s on CPU). 60m tests are planned.</p>
-          </article>
         </div>
       </section>
 
       <section id="start" class="block">
         <div class="section-head">
-          <h2>04 / Quick Start and Agent Prompt</h2>
+          <h2><span class="sec-num">02 /</span> How It Works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num">STEP 01</span>
+            <h3>Install Tools</h3>
+            <p>Install Blender 5.2.3 LTS, FFmpeg, and locked Python packages once. Run the environment check to confirm everything works.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 02</span>
+            <h3>Connect Any Agent</h3>
+            <p>Open the repo in your favorite AI coding agent and point it to <code>AGENTS.md</code>. It handles scenes, lighting, camera, and audio.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">STEP 03</span>
+            <h3>Ask for a Video</h3>
+            <p>Describe the film in plain words. Review a still first, choose a save folder outside EzShot, and export a verified MP4.</p>
+          </article>
         </div>
 
         <div class="code-box">
@@ -259,16 +123,64 @@ uv run ezshot doctor --probe-blender</code></pre>
             <span>EXAMPLE AGENT PROMPT</span>
             <button type="button" class="copy-btn" data-copy-target="prompt-sample">COPY</button>
           </div>
-          <pre><code id="prompt-sample">Make a 5 second shot of a glass cup of hot tea on a walnut table.
-Warm morning window light from behind, 85mm lens, slow push in.
+          <pre><code id="prompt-sample">Make a 5 second cinematic shot of a dragon flying through golden storm clouds.
 Show me a still frame first and ask where to save the video.</code></pre>
+        </div>
+      </section>
+
+      <section id="status" class="block">
+        <div class="section-head">
+          <h2><span class="sec-num">03 /</span> Live vs Planned</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Dual-License Boundary</h3>
+            <p>Apache 2.0 core never imports Blender. GPL 3.0 worker runs as a separate subprocess exchanging JSON files. Enforced in CI.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Doctor and Subprocess Probe</h3>
+            <p>Checks Python, uv, Git, Blender 5.2 LTS, FFmpeg 9.1, disk floor, licenses, and headless Cycles readiness.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Chunked Safe Rendering</h3>
+            <p>Encodes each chunk, verifies with ffprobe, deletes temp PNGs, resumes after crashes, and blocks saving inside the install folder.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Automated Repo Checks</h3>
+            <p>Ubuntu and Windows CI, monthly Dependabot updates, CodeRabbit review config, and strict brand/privacy tests.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>General Scene System</h3>
+            <p>Flexible models, materials, lights, keyframed animation, effects, text overlays, and agent skill for any video request.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>Auto GPU and Speed</h3>
+            <p>Automatic OPTIX, CUDA, HIP, oneAPI, and Metal detection with CPU fallback, persistent scene data, and chunk caching.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>Voice and Audio Sync</h3>
+            <p>48 kHz mixing, auto-ducked music, SFX, your own recordings, and offline TTS samples with license audits.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>Chinese Dragon Benchmark</h3>
+            <p>Serpentine loong with detailed scales, whiskers, antlers, mane, claws, mist, and cinematic lighting.</p>
+          </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div>
-        <strong>EZSHOT 简单</strong>
+        <strong>EZSHOT <span class="red-text">简单</span></strong>
         <span>Apache 2.0 core. GPL-3.0-or-later Blender worker.</span>
       </div>
       <div>

@@ -16,15 +16,22 @@ def _strip_code(markdown: str) -> str:
     return re.sub(r"`[^`]*`", "", no_fences)
 
 
-def test_brand_assets_exist() -> None:
+def test_brand_assets_exist_and_samples_removed() -> None:
     expected = [
         REPO_ROOT / "assets" / "ezshot-logo-original.png",
         REPO_ROOT / "assets" / "ezshot-logo-light.svg",
         REPO_ROOT / "assets" / "ezshot-logo-dark.svg",
-        REPO_ROOT / "assets" / "sample-tea-option-a.png",
     ]
     for path in expected:
         assert path.is_file(), f"Missing required brand asset: {path.relative_to(REPO_ROOT)}"
+    assert not (REPO_ROOT / "examples").exists(), "examples/ folder must remain removed"
+    assert not (REPO_ROOT / "assets" / "sample-tea-option-a.png").exists()
+
+
+def test_readme_uses_original_logo_without_sample_images() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "assets/ezshot-logo-original.png" in readme
+    assert "sample-tea" not in readme.lower()
 
 
 def test_svgs_use_only_black_white_and_red() -> None:
@@ -42,7 +49,7 @@ def test_svgs_use_only_black_white_and_red() -> None:
 
 
 def test_docs_follow_dash_rules() -> None:
-    for doc_name in ("README.md", "AGENTS.md"):
+    for doc_name in ("README.md", "AGENTS.md", "PROGRESS.md"):
         prose = _strip_code((REPO_ROOT / doc_name).read_text(encoding="utf-8"))
         assert "\u2014" not in prose, f"Em dash found in {doc_name}"
         assert "\u2013" not in prose, f"En dash found in {doc_name}"

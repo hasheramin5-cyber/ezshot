@@ -10,7 +10,7 @@ import pytest
 from ezshot.project import load_project
 
 EXAMPLE_PROJECT = (
-    Path(__file__).resolve().parents[1] / "examples" / "tea_shot" / "option_a_golden_backlight.yaml"
+    Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "legacy_tea_option_a.yaml"
 )
 
 

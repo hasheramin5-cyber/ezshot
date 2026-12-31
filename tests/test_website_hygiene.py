@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify website color palette, privacy, secrets, and writing rules."""
+"""Verify website color palette, privacy, secrets, media rules, and writing rules."""
 
 from __future__ import annotations
 
@@ -26,6 +26,14 @@ PERSONAL_PATH_PATTERNS = [
     re.compile(r"Desktop\\Github", re.IGNORECASE),
     re.compile(r"AppData", re.IGNORECASE),
 ]
+
+
+def test_website_hero_logo_and_no_draft_renders() -> None:
+    assert (DOCS_DIR / "assets" / "ezshot-logo-original.png").is_file()
+    assert not (DOCS_DIR / "assets" / "renders").exists()
+    html = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
+    assert "./assets/ezshot-logo-original.png" in html
+    assert "renders/" not in html
 
 
 def test_website_files_use_only_black_white_and_red() -> None:

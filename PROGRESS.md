@@ -2,6 +2,10 @@
 
 ## Done
 
+- **Repo automation and clean-slate site (branch `feat/repo-automation-and-clean-site`):**
+  - Added monthly `.github/dependabot.yml` (`uv` and `github-actions`, targeting `ezshot`) and `.coderabbit.yaml`.
+  - Removed `examples/`, `assets/sample-tea-option-a.png`, and `docs/assets/renders/`. Moved the unit test fixture into `tests/fixtures/`.
+  - Updated `README.md` and `docs/` to use the original logo image (`assets/ezshot-logo-original.png`), added more pure `#FF0000` accents, removed all tea/draft media, and simplified first-time user steps.
 - **Milestone 0 (PR #1, merged into `ezshot`):**
   - Installed and verified Blender `5.2.3 LTS` and FFmpeg/ffprobe `9.1` (`GPL-3.0`).
   - Dual-license boundary enforced in CI (`Apache-2.0` core vs `GPL-3.0-or-later` `renderers/blender_worker/`).
