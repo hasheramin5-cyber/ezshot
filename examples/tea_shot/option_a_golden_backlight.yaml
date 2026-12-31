@@ -1,0 +1,48 @@
+name: tea_option_a_golden_backlight
+description: "Option A: 85mm telephoto low table-level shot with golden 3/4 window backlight and glowing amber tea."
+output:
+  fps: 24
+  duration_seconds: 5.0
+  aspect_ratio: "16:9"
+  chunk_seconds: 2.5
+camera:
+  lens_mm: 85.0
+  f_stop: 2.2
+  sensor_width_mm: 36.0
+  start_pos: [-0.04, -0.68, 0.165]
+  end_pos: [-0.03, -0.52, 0.148]
+  target: [0.008, 0.0, 0.058]
+  shutter_angle: 180.0
+  focus_offset_m: -0.012
+lighting:
+  preset: golden_backlight
+  key_azimuth_deg: 146.0
+  key_elevation_deg: 21.0
+  key_temp_k: 3600.0
+  key_energy: 56.0
+  key_size_m: 0.58
+  window_mullions: true
+  fill_temp_k: 7200.0
+  fill_energy: 9.0
+  rim_energy: 8.5
+  ambient_strength: 0.025
+  room_haze_density: 0.0
+scene:
+  scene_type: tea_table
+  wood_tone: walnut
+  wood_roughness: 0.27
+  glass_thickness_mm: 3.0
+  glass_has_handle: true
+  tea_level: 0.77
+  tea_absorption_density: 92.0
+  tea_scatter_density: 0.0
+  steam_density: 0.34
+  show_coaster: false
+  show_spoon: true
+grade:
+  view_transform: AgX
+  look: "AgX - Medium High Contrast"
+  exposure: -0.25
+  glare_mix: 0.06
+  vignette_strength: 0.10
+  grain_strength: 0.0
