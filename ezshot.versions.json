@@ -1,0 +1,7 @@
+{
+  "python_min": "3.12",
+  "blender_lts_series": "5.2",
+  "blender_tested_version": "5.2.3",
+  "ffmpeg_tested_version": "9.1",
+  "min_free_disk_gb": 5.0
+}
