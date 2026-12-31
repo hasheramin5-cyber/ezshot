@@ -2,32 +2,33 @@
 
 ## Done
 
-- Audited local machine: Windows (build 26300, 64-bit), Intel Core i7-1355U (12 logical threads), Intel UHD integrated graphics, ~7.5 GB usable RAM, ~105 GB free disk space.
-- Verified `winget` package metadata and installed exact versions with verified hashes:
-  - `BlenderFoundation.Blender` `--exact --version 5.2.3` (`Blender 5.2.3 LTS`, `blender-v5.2-release`, built 2026-10-22; no separate `BlenderFoundation.Blender.LTS.5.2` ID exists in winget).
-  - `Gyan.FFmpeg` version `9.1` (`9.1-full_build-www.gyan.dev`, `--enable-gpl --enable-version3`, GPL-3.0).
-- Verified live `uv run ezshot doctor --probe-blender`: `Result: PASS` (`Python 3.12.10`, `uv 0.11.3`, `git 2.54.0.windows.1`, `103.3 GB` free disk, dual-license files present, headless Blender subprocess returned `Cycles ready`, `Devices: CPU:13th Gen Intel Core i7-1355U`, `Worker license: GPL-3.0-or-later`).
-- Fixed Blender 5.2 probe attribute lookup in `renderers/blender_worker/worker.py` (`bl_idname` instead of `identifier` on `RenderEngine.__subclasses__()`).
-- Passed `ruff check .`, `ruff format --check .`, and `pytest -v` (16 passed).
-- Bootstrapped default branch `ezshot` on private repository `hasheramin5-cyber/ezshot` with Apache 2.0 `LICENSE` and `.gitignore`.
-- Created real dual-license separation:
-  - Root/core (`src/ezshot/`, `tests/`, docs): `Apache-2.0` (`LICENSE`).
-  - Blender worker (`renderers/blender_worker/`): `GPL-3.0-or-later` (`renderers/blender_worker/LICENSE`).
-  - Automated AST import-boundary test in `tests/test_license_boundary.py`.
-- Implemented Milestone 0 CLI (`ezshot version`, `ezshot doctor [--json] [--probe-blender]`), JSON worker protocol, pinned versions (`ezshot.versions.json`), and GitHub Actions CI targeting `ezshot` on Ubuntu and Windows.
+- **Milestone 0 (PR #1, merged into `ezshot`):**
+  - Installed and verified Blender `5.2.3 LTS` and FFmpeg/ffprobe `9.1` (`GPL-3.0`).
+  - Dual-license boundary enforced in CI (`Apache-2.0` core vs `GPL-3.0-or-later` `renderers/blender_worker/`).
+  - `ezshot doctor --probe-blender` passed on Windows 11 laptop.
+- **Task 1: Brand and README (PR #3, merged into `ezshot`):**
+  - Saved original logo at `assets/ezshot-logo-original.png`.
+  - Traced light and dark pure three-color SVG logos (`#000000`, `#FFFFFF`, `#FF0000`) plus 4 flat square badges.
+  - Rewrote short clean `README.md` and added `AGENTS.md` requiring README and website updates on every new feature PR.
+- **Task 2: Website Preview (PR #4, merged into `ezshot`):**
+  - Built static minimal three-color interactive website in `docs/` with film slate header, theme invert toggle, scroll timeline, before/after slider, preset switcher, copy buttons, and LIVE vs PLANNED cards.
+  - Added `tests/test_website_hygiene.py` blocking grey colors, gradients, secrets, personal paths, and em/en dashes.
+  - Kept repository private and GitHub Pages unpublished.
+- **Task 3: Option A CC0 Realism Upgrade (branch `feat/option-a-realism`):**
+  - Brought forward Milestone 1 core pipeline (`quality`, `project`, `inspect_frame`, `renderer`, `chunk_pipeline`, `cli`) and `cycles`/`cycles_fast`/`eevee` comparison modes.
+  - Added `src/ezshot/assets_manager.py` and `ezshot fetch-assets` to download verified `CC0-1.0` assets from Poly Haven and write `CREDITS.md`.
+  - Upgraded `renderers/blender_worker/tea_scene.py` with `brown_planks_09` 2K photo wood and faint cup-ring wear, `comfy_cafe` 2K interior HDRI, `clay_plaster` wall, `ceramic_vase_02` and `potted_plant_02` background props, sculpted concave stainless-steel teaspoon, and organically curling steam wisps.
+  - Rendered and inspected `exports/m1_stills/option_a_cc0_real.png` (`1280x720`, 48 samples, `195.97s`, QA PASS, `clipped_white=2.01%`, `crushed_black=0.01%`, 0 warnings).
+  - Synced `README.md` sample image and `docs/` before/after slider, preset card, and LIVE status in the same pull request.
 
 ## Next
 
-- Wait for user approval before starting **Milestone 1**: 5-second photorealistic shot of a glass cup of tea on a wooden table, warm window light, camera slowly moving closer.
-- Milestone 1 checkpoints:
-  1. Show still frames for look approval.
-  2. Benchmark 1 draft frame and 1 cinema frame on this laptop and share real time estimates.
-  3. Render the 5-second shot for visual approval.
+- Wait for user review of the new Option A still beside the old one.
+- After approval: render a small low-quality motion test to check camera push-in, steam motion, and flicker, then share a real time estimate before the full 5-second video.
+- Wait for user approval before making the repository public or publishing GitHub Pages.
 
 ## Problems
 
-- None blocking. Noted for awareness:
-  - `BlenderFoundation.Blender.LTS.5.2` is not a winget package ID, so setup pins `BlenderFoundation.Blender --exact --version 5.2.3`.
-  - Laptop has ~7.5 GB usable RAM and integrated Intel UHD graphics, so high-quality Cycles renders run on CPU and must isolate each shot in its own Blender process.
-  - `gnu.org` timed out during GPL-3.0 download; fetched the verbatim GPL-3.0 text from the official SPDX license-list-data repository instead.
-  - Voice model licenses (EN/UR/HI) and CC0 asset credits are intentionally deferred to Milestones 3 and 2 respectively, where each candidate will be audited before adoption.
+- CPU rendering on this laptop (Intel i7-1355U, integrated UHD graphics, 8 GB RAM) takes ~3.3 minutes per 1280x720 `cycles_fast` 48-sample frame.
+- Minor visual notes on new Option A still: left ceramic vase is bright near the frame edge, tea color leans copper-orange in strong HDRI backlight (can raise absorption density), and potted plant foliage sits mostly above the frame while the terracotta pot fills the bokeh.
+- I have only read about the Blood and Bloodshot launch videos and have not watched them.

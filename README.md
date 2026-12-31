@@ -23,7 +23,7 @@
   <img src="./assets/sample-tea-option-a.png" alt="Real Cycles render of a glass cup of tea on a wooden table" width="760" />
 </p>
 <p align="center">
-  <sub>Real frame rendered by EzShot in Blender Cycles (1280x720, 96 samples, CPU). Early procedural version before CC0 photo textures.</sub>
+  <sub>Real frame rendered by EzShot in Blender Cycles with CC0 Poly Haven assets (1280x720, 48 samples, CPU). See <a href="./CREDITS.md">CREDITS.md</a>.</sub>
 </p>
 
 ## Quick Start
@@ -51,12 +51,14 @@ Available now (on branch `ezshot`):
 
 - Dual-license core with strict process isolation between Apache 2.0 code and the GPL 3.0 Blender worker.
 - Environment checker (`ezshot doctor`) that confirms Python, `uv`, Git, Blender 5.2 LTS, FFmpeg, disk space, and headless Cycles IPC.
-- Automated tests, AST import-boundary guard, and GitHub Actions CI on Ubuntu and Windows.
+- Still renderer (`ezshot still`), engine comparison (`cycles`, `cycles_fast`, `eevee`), frame QA (`ezshot inspect`), and chunked encode, verify, delete pipeline.
+- CC0 Poly Haven asset fetcher (`ezshot fetch-assets`) with automatic [`CREDITS.md`](./CREDITS.md).
+- Automated tests, AST import-boundary guard, brand/website hygiene tests, and GitHub Actions CI on Ubuntu and Windows.
 
 In progress / planned:
 
-- Photorealistic tea shot pipeline, frame QA, and chunked encode, verify, delete rendering.
-- Director presets for camera, lens, light, material, weather, acting, physics, color grade, and sound.
+- Low-quality motion test and full 5-second video for Option A (waiting for approval).
+- Director presets for weather, acting, physics, color grade, and sound.
 - Offline voiceover in English, Urdu, and Hindi, plus your own recorded voice.
 - Long-video tests up to 60 minutes with resume after crashes.
 - One-step `ezshot setup` that asks permission before installing tools.

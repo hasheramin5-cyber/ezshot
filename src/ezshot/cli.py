@@ -3,12 +3,21 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+from typing import Annotated
+
 import typer
 
 from ezshot import __version__
+from ezshot.assets_manager import fetch_tea_shot_assets
+from ezshot.chunk_pipeline import render_project_chunked
 from ezshot.config import load_pinned_versions
 from ezshot.doctor import DoctorReport, run_doctor
+from ezshot.inspect_frame import inspect_frame
 from ezshot.paths import find_repo_root
+from ezshot.project import load_project
+from ezshot.quality import QualityTier, RenderEngine
+from ezshot.renderer import render_still, run_benchmark
 
 app = typer.Typer(
     name="ezshot",
@@ -72,3 +81,134 @@ def doctor(
         typer.echo(_format_report(report))
     if not report.ok:
         raise typer.Exit(code=1)
+
+
+@app.command()
+def still(
+    project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
+    at: Annotated[float, typer.Option("--at", help="Timestamp in seconds.")] = 2.5,
+    quality: Annotated[
+        QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
+    ] = "draft",
+    out: Annotated[Path, typer.Option("--out", help="Output PNG path.")] = ...,  # type: ignore[assignment]
+    overrides: Annotated[
+        list[str] | None,
+        typer.Option("--set", help="Dotted key=value override (e.g. camera.lens_mm=85)."),
+    ] = None,
+    engine: Annotated[
+        RenderEngine | None,
+        typer.Option("--engine", help="Override render engine: cycles, cycles_fast, or eevee."),
+    ] = None,
+    samples: Annotated[
+        int | None, typer.Option("--samples", help="Override Cycles sample count.")
+    ] = None,
+    width: Annotated[int | None, typer.Option("--width", help="Override image width.")] = None,
+    height: Annotated[int | None, typer.Option("--height", help="Override image height.")] = None,
+) -> None:
+    """Render one still frame for visual review and parameter tuning."""
+    project = load_project(project_file, overrides=overrides or None)
+    if (width is None) != (height is None):
+        raise typer.BadParameter("Provide both --width and --height together.")
+    res_override = (width, height) if width is not None and height is not None else None
+    result = render_still(
+        project,
+        at_seconds=at,
+        quality=quality,
+        out_png=out,
+        samples_override=samples,
+        resolution_override=res_override,
+        engine_override=engine,
+    )
+    typer.echo(
+        f"Rendered {result.output_png} [{result.engine}] ({result.width}x{result.height}, "
+        f"{result.samples} samples) in {result.elapsed_seconds:.2f}s"
+    )
+
+
+@app.command()
+def inspect(
+    image_path: Annotated[Path, typer.Argument(help="Path to rendered PNG frame.")],
+    json_output: Annotated[bool, typer.Option("--json", help="Print QA report as JSON.")] = False,
+) -> None:
+    """Run automated brightness, clipping, sharpness, and warmth checks on a frame."""
+    report = inspect_frame(image_path)
+    if json_output:
+        typer.echo(report.model_dump_json(indent=2))
+    else:
+        status = "PASS" if report.passed else "FAIL"
+        typer.echo(f"[{status}] {report.path} ({report.width}x{report.height})")
+        typer.echo(
+            f"  luma: mean={report.mean_luma:.3f} p01={report.p01_luma:.3f} "
+            f"p50={report.p50_luma:.3f} p99={report.p99_luma:.3f}"
+        )
+        typer.echo(
+            f"  crushed_black={report.crushed_black_pct:.2f}% "
+            f"clipped_white={report.clipped_white_pct:.2f}% "
+            f"sharpness={report.sharpness_score:.2f} warmth={report.warmth_ratio:.3f}"
+        )
+        for warning in report.warnings:
+            typer.echo(f"  warning: {warning}")
+    if not report.passed:
+        raise typer.Exit(code=1)
+
+
+@app.command()
+def benchmark(
+    project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
+    at: Annotated[
+        float, typer.Option("--at", help="Timestamp in seconds for benchmark frame.")
+    ] = 2.5,
+    out_dir: Annotated[
+        Path,
+        typer.Option("--out-dir", help="Folder to save benchmark frames and JSON report."),
+    ] = Path("exports/benchmark"),
+    json_output: Annotated[bool, typer.Option("--json", help="Print report as JSON.")] = False,
+) -> None:
+    """Measure 1 draft frame and 1 cinema frame on this machine and project render times."""
+    project = load_project(project_file)
+    report = run_benchmark(project, out_dir=out_dir, at_seconds=at)
+    if json_output:
+        typer.echo(report.model_dump_json(indent=2))
+        return
+    typer.echo(f"Benchmark: {report.project_name} @ {report.at_seconds:.2f}s ({report.fps} fps)")
+    typer.echo(
+        f"RAM: {report.ram_total_gb} GB total ({report.ram_available_gb} GB free) | "
+        f"Disk free: {report.disk_free_gb} GB"
+    )
+    typer.echo("")
+    for sample in report.samples:
+        kind = "MEASURED" if sample.measured else "ESTIMATE"
+        est_5s = sample.projected_minutes.get("5s", 0.0)
+        est_1m = sample.projected_minutes.get("1m", 0.0)
+        est_60m = sample.projected_minutes.get("60m", 0.0)
+        typer.echo(
+            f"[{kind}] {sample.tier.upper():8s} {sample.width}x{sample.height} "
+            f"@ {sample.samples} spp: {sample.seconds_per_frame:.2f}s/frame | "
+            f"5s={est_5s:.1f}m | 1m={est_1m:.1f}m | 60m={est_60m:.0f}m"
+        )
+        if sample.estimation_note:
+            typer.echo(f"           {sample.estimation_note}")
+
+
+@app.command()
+def render(
+    project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
+    export_dir: Annotated[
+        Path, typer.Option("--export", help="Export folder for finished video.")
+    ] = ...,  # type: ignore[assignment]
+    quality: Annotated[
+        QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
+    ] = "draft",
+) -> None:
+    """Render project chunk-by-chunk (encode, verify, delete temp frames, assemble)."""
+    project = load_project(project_file)
+    final_mp4 = render_project_chunked(project, export_dir=export_dir, quality=quality)
+    typer.echo(f"Finished video written to {final_mp4}")
+
+
+@app.command("fetch-assets")
+def fetch_assets() -> None:
+    """Download CC0 tea-shot assets from Poly Haven and write CREDITS.md."""
+    root = find_repo_root()
+    bundle = fetch_tea_shot_assets(root)
+    typer.echo(f"Downloaded {len(bundle)} CC0 assets and updated CREDITS.md.")

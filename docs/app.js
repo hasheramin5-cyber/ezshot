@@ -1,14 +1,14 @@
 (function () {
   var PRESETS = {
     a: {
-      img: "./assets/renders/option_a_golden_backlight.png",
-      alt: "Option A golden backlight tea render",
-      note: "85mm telephoto, f/2.2, warm 3600K 3/4 backlight. Passed QA with zero warnings.",
+      img: "./assets/renders/option_a_cc0_real.png",
+      alt: "Option A golden backlight tea render with CC0 assets",
+      note: "85mm telephoto, f/2.2, warm 3600K 3/4 backlight with CC0 cafe HDRI, photo wood, real props, and sculpted spoon.",
       lens: "85mm, f/2.2",
       light: "3600K, 56W, 146 deg",
-      wood: "walnut (roughness 0.27)",
-      time: "272.72s (1280x720, 96 spp)",
-      qa: "PASS, clipped 4.74%",
+      wood: "brown_planks_09 (CC0 2K)",
+      time: "195.97s (1280x720, 48 spp)",
+      qa: "PASS, clipped 2.01%",
       file: "examples/tea_shot/option_a_golden_backlight.yaml",
       yaml: [
         "camera:",
@@ -72,6 +72,15 @@
   };
 
   var PAIRS = {
+    proc_vs_cc0: {
+      before: "./assets/renders/option_a_golden_backlight.png",
+      beforeAlt: "Earlier procedural Option A tea still",
+      beforeLabel: "OLD PROCEDURAL (272.7s)",
+      after: "./assets/renders/option_a_cc0_real.png",
+      afterAlt: "Upgraded Option A with CC0 textures, HDRI, props, and sculpted spoon",
+      afterLabel: "NEW CC0 REAL (196.0s)",
+      caption: "Same Option A shot (1280x720). Upgraded from procedural wood and empty wall to CC0 Poly Haven photo wood, cafe HDRI, plaster wall, real props, sculpted concave spoon, and curling steam."
+    },
     draft_vs_final: {
       before: "./assets/renders/opt_a_draft_v1.png",
       beforeAlt: "Early Draft v1 tea still",

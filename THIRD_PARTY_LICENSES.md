@@ -64,8 +64,15 @@ English, Urdu, or Hindi, EzShot will audit and record the license of:
 - Each voice model's trained weight license
 - Each underlying training dataset's license (excluding non-commercial defaults)
 
-## 3D Models, HDRIs, Textures, and Audio Assets (Milestone 2+)
+## 3D Models, HDRIs, Textures, and Audio Assets
 
-None bundled in Milestone 0. All third-party assets added later must record
-author, source URL, and license (preferring `CC0-1.0` / `CC-BY-4.0`) and will
-be exported into project-level `CREDITS.md` files automatically.
+Five public-domain (`CC0-1.0`) assets from Poly Haven are fetched locally into
+`.ezshot_cache/assets/` (git-ignored) by `ezshot fetch-assets` for the tea shot:
+
+- `comfy_cafe` (HDRI, Sergej Majboroda, `CC0-1.0`)
+- `brown_planks_09` (2K PBR texture set, Rob Tuytel, `CC0-1.0`)
+- `clay_plaster` (1K PBR texture set, Amal Kumar, `CC0-1.0`)
+- `ceramic_vase_02` (1K glTF model, James Ray Cock, `CC0-1.0`)
+- `potted_plant_02` (1K glTF model, Rico Cilliers, `CC0-1.0`)
+
+Full provenance and source URLs live in [`CREDITS.md`](./CREDITS.md).
