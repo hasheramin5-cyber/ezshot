@@ -21,6 +21,11 @@ dependencies = [
 [project.scripts]
 ezshot = "ezshot.cli:app"
 
+[project.optional-dependencies]
+voice = [
+    "sherpa-onnx>=1.10",
+]
+
 [dependency-groups]
 dev = [
     "pytest>=8.3,<9",

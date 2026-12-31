@@ -305,3 +305,33 @@ def fetch_asset(
     root = find_repo_root()
     credit = fetch_polyhaven_by_id(root, asset_id, kind, resolution=resolution, purpose=purpose)
     typer.echo(f"Fetched {credit.asset_id} ({credit.license}) and updated CREDITS.md.")
+
+
+@app.command()
+def voices() -> None:
+    """List offline TTS voices with exact licenses and commercial-safety status."""
+    from ezshot.voice import URDU_HONEST_NOTE, list_voices
+
+    typer.echo("EzShot offline voices (sherpa-onnx Apache-2.0 engine):")
+    for entry in list_voices():
+        safe = "COMMERCIAL OK" if entry.commercial_safe else "CAVEAT"
+        typer.echo(f"  [{safe:13s}] {entry.voice_id:16s} ({entry.language}) {entry.license}")
+    typer.echo("")
+    typer.echo(f"Urdu status: {URDU_HONEST_NOTE}")
+
+
+@app.command()
+def speak(
+    text: Annotated[str, typer.Argument(help="Sentence to synthesize offline.")],
+    voice: Annotated[str, typer.Option("--voice", help="Voice ID from `ezshot voices`.")] = (
+        "en_af_heart"
+    ),
+    out: Annotated[Path, typer.Option("--out", help="External output WAV path.")] = ...,  # type: ignore[assignment]
+    speed: Annotated[float, typer.Option("--speed", help="Speaking speed multiplier.")] = 1.0,
+) -> None:
+    """Generate a 48 kHz voiceover WAV file outside the EzShot installation folder."""
+    from ezshot.voice import synthesize_speech
+
+    safe_out = ensure_external_export_dir(out.parent) / out.name
+    synthesize_speech(text, voice, safe_out, speed=speed)
+    typer.echo(f"Saved voiceover to {safe_out}")
