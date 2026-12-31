@@ -19,7 +19,13 @@ from ezshot.paths import (
     find_repo_root,
 )
 from ezshot.project import FilmProject
-from ezshot.quality import QUALITY_PROFILES, QualityTier, RenderEngine, resolve_quality_profile
+from ezshot.quality import (
+    QUALITY_PROFILES,
+    DevicePreference,
+    QualityTier,
+    RenderEngine,
+    resolve_quality_profile,
+)
 from ezshot.worker_protocol import (
     BenchmarkReport,
     BenchmarkSample,
@@ -124,6 +130,7 @@ def render_still(
     samples_override: int | None = None,
     resolution_override: tuple[int, int] | None = None,
     engine_override: RenderEngine | None = None,
+    device_override: DevicePreference | None = None,
     repo_root: Path | None = None,
     min_free_gb: float = MIN_FREE_DISK_GB,
     timeout: int = 600,
@@ -138,6 +145,7 @@ def render_still(
         samples_override=samples_override,
         resolution_override=resolution_override,
         engine_override=engine_override,
+        device_override=device_override,
     )
     out_png = out_png.resolve()
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -182,6 +190,7 @@ def render_chunk_frames(
     samples_override: int | None = None,
     resolution_override: tuple[int, int] | None = None,
     engine_override: RenderEngine | None = None,
+    device_override: DevicePreference | None = None,
     repo_root: Path | None = None,
     min_free_gb: float = MIN_FREE_DISK_GB,
     timeout: int = 1800,
@@ -196,6 +205,7 @@ def render_chunk_frames(
         samples_override=samples_override,
         resolution_override=resolution_override,
         engine_override=engine_override,
+        device_override=device_override,
     )
     output_dir = output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)

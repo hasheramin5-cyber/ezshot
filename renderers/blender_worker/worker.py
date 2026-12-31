@@ -33,27 +33,25 @@ def _parse_args() -> argparse.Namespace:
 
 
 def _collect_probe() -> dict[str, object]:
+    from device_manager import probe_available_backends, select_best_backend
+
     engine_ids = {
         getattr(engine, "bl_idname", None) for engine in bpy.types.RenderEngine.__subclasses__()
     }
     cycles_available = "CYCLES" in engine_ids or hasattr(bpy.context.scene, "cycles")
 
     devices: list[dict[str, object]] = []
-    if cycles_available and "cycles" in bpy.context.preferences.addons:
-        prefs = bpy.context.preferences.addons["cycles"].preferences
-        try:
-            prefs.get_devices()
-        except Exception:
-            pass
-        for dev in getattr(prefs, "devices", []):
+    available = probe_available_backends() if cycles_available else {}
+    chosen = select_best_backend(available, preference="auto")
+    for backend, dev_list in available.items():
+        for dev in dev_list:
             devices.append(
                 {
-                    "name": str(dev.name),
-                    "device_type": str(dev.type),
-                    "use": bool(dev.use),
+                    "name": str(dev["name"]),
+                    "device_type": str(backend),
+                    "use": backend == chosen["backend"],
                 }
             )
-
     if not devices:
         devices.append({"name": "CPU", "device_type": "CPU", "use": True})
 
@@ -64,6 +62,8 @@ def _collect_probe() -> dict[str, object]:
         "blender_version_tuple": [int(v) for v in bpy.app.version[:3]],
         "cycles_available": bool(cycles_available),
         "compute_devices": devices,
+        "selected_backend": chosen["backend"],
+        "selected_device": chosen["device"],
     }
 
 
@@ -82,6 +82,7 @@ def _render_still(spec_path: Path) -> dict[str, object]:
 
     t0 = time.perf_counter()
     scene = build_scene(project, profile, at_seconds, assets=spec.get("assets") or {})
+    device_info = scene.get("_ezshot_device_info", {"device": "CPU", "backend": "CPU"})
     scene.render.filepath = str(output_png)
     bpy.ops.render.render(write_still=True)
     elapsed = time.perf_counter() - t0
@@ -96,6 +97,8 @@ def _render_still(spec_path: Path) -> dict[str, object]:
         "elapsed_seconds": round(elapsed, 3),
         "blender_version": str(bpy.app.version_string),
         "engine": str(scene.render.engine),
+        "compute_device": str(device_info["device"]),
+        "compute_backend": str(device_info["backend"]),
     }
 
 
@@ -116,6 +119,10 @@ def _render_chunk(spec_path: Path) -> dict[str, object]:
     t0 = time.perf_counter()
     first_time = (frame_start - 1) / float(fps)
     scene = build_scene(project, profile, first_time, assets=assets)
+    # Reuse BVH, meshes, shaders, and textures across frames inside this chunk.
+    if hasattr(scene.render, "use_persistent_data"):
+        scene.render.use_persistent_data = True
+    device_info = scene.get("_ezshot_device_info", {"device": "CPU", "backend": "CPU"})
     for frame_idx in range(frame_start, frame_end + 1):
         at_seconds = (frame_idx - 1) / float(fps)
         if frame_idx > frame_start:
@@ -132,6 +139,8 @@ def _render_chunk(spec_path: Path) -> dict[str, object]:
         "frame_end": frame_end,
         "rendered_files": rendered_files,
         "elapsed_seconds": round(elapsed, 3),
+        "compute_device": str(device_info["device"]),
+        "compute_backend": str(device_info["backend"]),
     }
 
 

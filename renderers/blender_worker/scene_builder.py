@@ -771,12 +771,18 @@ def _configure_render_engine(scene: bpy.types.Scene, profile: dict[str, Any], fp
         if hasattr(scene.eevee, "use_raytracing"):
             scene.eevee.use_raytracing = True
     else:
+        from device_manager import configure_cycles_device
+
         scene.render.engine = "CYCLES"
-        scene.cycles.device = "CPU"
+        device_info = configure_cycles_device(scene, preference=str(profile.get("device", "auto")))
+        scene["_ezshot_device_info"] = device_info
         if mode == "cycles_fast":
-            scene.cycles.samples = min(int(profile["samples"]), 48)
+            samples = min(int(profile["samples"]), 48)
+            scene.cycles.samples = samples
             scene.cycles.use_adaptive_sampling = True
             scene.cycles.adaptive_threshold = 0.03
+            if hasattr(scene.cycles, "adaptive_min_samples"):
+                scene.cycles.adaptive_min_samples = max(4, samples // 4)
             scene.cycles.max_bounces = 6
             scene.cycles.diffuse_bounces = 2
             scene.cycles.glossy_bounces = 4
@@ -787,11 +793,14 @@ def _configure_render_engine(scene: bpy.types.Scene, profile: dict[str, Any], fp
             scene.cycles.caustics_reflective = False
             scene.cycles.caustics_refractive = False
             if hasattr(scene.cycles, "volume_step_rate"):
-                scene.cycles.volume_step_rate = 2.0
+                scene.cycles.volume_step_rate = 1.5
         else:
-            scene.cycles.samples = int(profile["samples"])
+            samples = int(profile["samples"])
+            scene.cycles.samples = samples
             scene.cycles.use_adaptive_sampling = True
             scene.cycles.adaptive_threshold = float(profile["adaptive_threshold"])
+            if hasattr(scene.cycles, "adaptive_min_samples"):
+                scene.cycles.adaptive_min_samples = max(8, samples // 4)
             scene.cycles.max_bounces = int(profile["max_bounces"])
             scene.cycles.diffuse_bounces = 4
             scene.cycles.glossy_bounces = 6
@@ -799,6 +808,13 @@ def _configure_render_engine(scene: bpy.types.Scene, profile: dict[str, Any], fp
             scene.cycles.volume_bounces = 2
             scene.cycles.transparent_max_bounces = 8
             scene.cycles.sample_clamp_indirect = 8.0
+            if hasattr(scene.cycles, "volume_step_rate"):
+                scene.cycles.volume_step_rate = 1.0
+
+        if hasattr(scene.cycles, "use_light_tree"):
+            scene.cycles.use_light_tree = True
+        if hasattr(scene.cycles, "auto_scrambling_distance"):
+            scene.cycles.auto_scrambling_distance = True
 
         if hasattr(scene.cycles, "use_animated_seed"):
             scene.cycles.use_animated_seed = False

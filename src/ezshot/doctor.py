@@ -427,7 +427,10 @@ def probe_blender_worker(
             name="blender_probe",
             status=status,
             summary=f"Subprocess OK | Blender {probe.blender_version} | {cycles_label}",
-            detail=f"Devices: {devices} | Worker license: {probe.worker_license}",
+            detail=(
+                f"Selected: {probe.selected_backend} ({probe.selected_device}) | "
+                f"Devices: {devices} | Worker license: {probe.worker_license}"
+            ),
         ),
         probe,
     )
