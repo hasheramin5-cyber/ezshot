@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+tone_instructions: "Use clear, short, direct English. Do not use em dashes, en dashes, or double dashes in prose. Focus on real bugs, licensing boundary violations, privacy issues, and missing tests."
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  review_status: true
+  collapse_walkthrough: false
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - "ezshot"
+  path_filters:
+    - "!uv.lock"
+    - "!assets/**/*.png"
+    - "!docs/assets/**/*.png"
+    - "!tests/fixtures/**"
+chat:
+  auto_reply: true
