@@ -88,3 +88,15 @@ ezshot speak "Your line here" --voice en_af_heart --out "<export_dir>\vo.wav"
 - One natural commercial-safe English voice (`en_af_heart`, Kokoro-82M Apache 2.0).
 - Maximum video length is 15 minutes (900 seconds).
 - Default final quality is `standard` (`1280x720`). `draft` (`854x480`), `cinema` (`1920x1080`), and `2k` (`2560x1440`) are also available.
+
+## Reusable Guides and Presets
+
+Read these guides before planning a complex shot, and **update them after every finished video** with what worked and what went wrong:
+
+- [`references/models_and_scans.md`](./references/models_and_scans.md): license checks, 4-view orientation probes, and scan coordinates.
+- [`references/lighting_and_palette.md`](./references/lighting_and_palette.md): deep-red/black/white showcase palette and 3-point lighting ratios.
+- [`references/materials_and_scales.md`](./references/materials_and_scales.md): Cycles AO, Pointiness, clearcoat, micro-grain, and spatial masking.
+- [`references/camera_and_motion.md`](./references/camera_and_motion.md): focal lengths, 3/4 angles, DOF, slow motion, and still previews.
+- [`references/mist_and_sound.md`](./references/mist_and_sound.md): soft-edged volumetric mist, 2D overlays, and 48 kHz English audio.
+- [`references/common_mistakes.md`](./references/common_mistakes.md): real pitfalls from past renders.
+- [`presets/showcase_red_black_white.yaml`](./presets/showcase_red_black_white.yaml): reusable brand-palette lighting and grade preset.

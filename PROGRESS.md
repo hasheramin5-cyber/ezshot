@@ -2,6 +2,20 @@
 
 ## Done
 
+- **Artec 3D dragon showcase stills, real timings, and reusable skill guides (branch `feat/dragon-artec-stills-and-guides`):**
+  - Verified `"Dragon with pearl"` (`dragon_with_pearl.glb`, **Artec 3D** / `E_G_`, `CC-BY-4.0`, commercial use allowed with attribution) from embedded GLB metadata and the Sketchfab API; stored locally under `.ezshot_cache/assets/dragon_with_pearl/` (git-ignored) and credited in `CREDITS.md` and `THIRD_PARTY_LICENSES.md`.
+  - Updated `renderers/blender_worker/dragon_lookdev.py` and `src/ezshot/dragon_preset.py` for EzShot's deep red, black, and white showcase palette: baked glTF parent Empty transform into world space, re-grounded base to `z = 0.0`, detected the clasped pearl orb dynamically from its claw-free crown (`z > 3.11`), gated the pearl mask with AO so clasping claws stay crimson and black, removed subsurface pink wash, anchored tapered crimson whiskers on the upper snout dome above the mouth, and added wet obsidian floor and backlit mist.
+  - Iterated and visually verified v4 `1280x720` (48 spp, `cycles_fast`) showcase stills saved outside the repo:
+    - `dragon_showcase_hero_720p.png`: `226.97s` wall (`222.53s` Blender), QA PASS (`mean_luma=0.1662`, `clipped=0.48%`, `sharpness=545.48`, zero warnings).
+    - `dragon_showcase_wide_720p.png`: `213.07s` wall (`206.19s` Blender), QA PASS (`mean_luma=0.0489`, `clipped=0.11%`, `sharpness=720.31`, intentional dark-void background warning).
+  - Measured single-frame hero timings (48 spp, `cycles_fast`, local Intel i7-1355U CPU) and linear 5-second estimates (120 frames at 24 fps):
+    - `1280x720` (720p): `226.97s` wall (~7.6 hours for 5s).
+    - `1920x1080` (1080p): `498.84s` wall (`494.90s` Blender, QA PASS, ~16.6 hours for 5s).
+    - `2560x1440` (2K): `835.38s` wall (`829.38s` Blender, QA PASS, ~27.8 hours for 5s).
+  - Added reusable guides under `.agents/skills/ezshot/references/` (`models_and_scans.md`, `lighting_and_palette.md`, `materials_and_scales.md`, `camera_and_motion.md`, `mist_and_sound.md`, `common_mistakes.md`) and `.agents/skills/ezshot/presets/showcase_red_black_white.yaml`.
+  - Updated `THIRD_PARTY_LICENSES.md` locked versions for `pillow` (`13.0.0`) and `pytest` (`9.2.0`).
+  - Honest look-dev note: v4 delivers rich carved crimson lacquer, obsidian crevices, and a cleanly masked white pearl wrapped by dark claws. Close-up flaws still noted: `Whisker_L` reads slightly stiff near the nostril, `Whisker_R` mostly hides behind the snout tip, the scanned statue's antlers are slightly blunt, and brow speculars are broad.
+  - Kept zero sample media in `README.md` and `docs/` pending user approval of the final dragon video.
 - **English-only voice, 15m max cap, and 720p default (branch `feat/en-voice-15m-720p`):**
   - Removed Urdu and Hindi TTS, `src/ezshot/phonemize.py`, and extra voices; kept one natural Apache-2.0 English voice (`en_af_heart`, Kokoro-82M via `sherpa-onnx`).
   - Enforced 15-minute (900s) maximum video duration in `OutputConfig` with a clear validation message.
@@ -61,9 +75,9 @@
 
 ## Next
 
-- Wait for user review of the v2 Chinese dragon benchmark stills (and choice on supplying a free CC-BY Sketchfab `.glb` dragon model, or approving a draft render) before rendering any 5-second dragon video.
-- Wait for user review of the 4 generated audio samples (`sample_en.wav`, `sample_hi.wav`, `sample_ur_fasih_caveat.wav`, `sample_mixed_sync_demo.mp4`).
-- Review the 4 open major Dependabot PRs (#8 to #11) before merging.
+- Test RIFE half-frame interpolation and Real-ESRGAN 720p to 1080p upscaling on the Artec 3D dragon clip with side-by-side crops and real measured times.
+- Wait for user approval of the v4 Artec 3D dragon showcase stills and timing estimates before rendering the full 5-second dragon video.
+- Optionally study HyperFrames for titles and motion graphics after the speedup benchmarks.
 
 ## Problems
 
