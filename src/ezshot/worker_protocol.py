@@ -49,7 +49,7 @@ class ShotRenderSpec(BaseModel):
 
     schema_version: Literal["1.0"] = "1.0"
     shot_id: str = Field(min_length=1)
-    quality: Literal["draft", "standard", "cinema"] = "draft"
+    quality: Literal["draft", "standard", "cinema", "2k"] = "standard"
     width: int = Field(gt=0)
     height: int = Field(gt=0)
     fps: int = Field(gt=0)
@@ -125,7 +125,7 @@ class ChunkRenderResult(BaseModel):
 class BenchmarkSample(BaseModel):
     """Single measured benchmark frame timing on the current machine."""
 
-    tier: Literal["draft", "standard", "cinema"]
+    tier: Literal["draft", "standard", "cinema", "2k"]
     measured: bool
     estimation_note: str | None = None
     width: int

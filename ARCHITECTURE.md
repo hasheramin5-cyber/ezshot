@@ -46,13 +46,11 @@ To respect Blender's GPL requirements honestly and unambiguously:
      that chunk's temporary frames -> save atomic checkpoint for crash resume.
    - Content-hash caching ensures editing one shot only re-renders what changed.
    - Low disk space triggers a safe stop without losing completed chunks.
-6. **Audio, sync & multilingual voiceover (Milestone 3):**
+6. **Audio, sync & English voiceover:**
    - Frame-locked 48 kHz WAV stems with broadcast loudness normalization.
    - Direct import of the user's own recorded voice.
-   - Free offline TTS supporting **English, Urdu, and Hindi**. Before selecting a
-     default engine, EzShot will audit licenses of both code and model
-     weights/datasets and generate short samples for the user to listen to and
-     approve.
+   - Free offline English TTS using one natural Apache-2.0 voice (`en_af_heart`,
+     Kokoro-82M via `sherpa-onnx`).
    - Optional plug-in interface for paid AI voice/music services (disabled by
      default).
 7. **Assembly & verification (Milestone 1 & 4):** FFmpeg concatenates verified
@@ -63,14 +61,12 @@ To respect Blender's GPL requirements honestly and unambiguously:
 9. **Local browser app screen (Milestone 6):** Lightweight local web UI
    (`ezshot ui`) running identically on Windows, macOS, and Linux.
 
-## 3. Quality Tiers & Long-Video Verification
+## 3. Quality Tiers & Duration Cap
 
-- Tiers: **Draft**, **Standard**, **Cinema**.
-- Endurance testing progression: **10s -> 1m -> 5m -> 30m -> 60m** in draft
-  quality.
-- The **30-minute** and **60-minute** tests use very simple scenes (minimal
-  geometry, frame/timecode overlay, periodic audio sync markers) and require
-  explicit user approval after reviewing real benchmark estimates.
+- Tiers: **Draft** (`854x480`), **Standard** (`1280x720`, default for final videos),
+  **Cinema** (`1920x1080` option), and **2K** (`2560x1440` option).
+- Maximum video length: **15 minutes** (900 seconds), enforced with a clear
+  validation message. Longer videos should be split into separate parts.
 
 ## 4. Product Requirements
 
@@ -96,9 +92,9 @@ To respect Blender's GPL requirements honestly and unambiguously:
   scales, flowing whiskers, antlers, mane, claws, cinematic light, mist, and
   movement. Stills come before any animation, with honest notes on what looks
   fake. The glass cup of tea remains as a quick pipeline test.
-- **Voice and audio:** Every video can include voiceover in English, Urdu, and
-  Hindi, the user's own recordings, music, and sound effects mixed and synced
-  at 48 kHz. Users hear short samples before choosing a default voice engine.
+- **Voice and audio:** Every video can include English voiceover (`en_af_heart`),
+  the user's own recordings, music with auto-ducking, and sound effects mixed
+  and synced at 48 kHz.
 - **Releases:** Semantic version tags with clear release notes. Publish a
   pre-release when a milestone is complete and tested. Publish a full Latest
   release only at a major stable point after asking the user first.

@@ -42,8 +42,7 @@ PROJECTION_DURATIONS_SECONDS: dict[str, int] = {
     "10s": 10,
     "1m": 60,
     "5m": 300,
-    "30m": 1800,
-    "60m": 3600,
+    "15m": 900,
 }
 
 

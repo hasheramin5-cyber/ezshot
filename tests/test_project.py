@@ -46,3 +46,13 @@ def test_load_project_rejects_bad_override_syntax() -> None:
 def test_load_project_missing_file_raises(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError):
         load_project(tmp_path / "missing.yaml")
+
+
+def test_max_duration_15_minutes_enforced() -> None:
+    from ezshot.project import MAX_DURATION_SECONDS, OutputConfig
+
+    ok = OutputConfig(duration_seconds=MAX_DURATION_SECONDS)
+    assert ok.duration_seconds == 900.0
+
+    with pytest.raises(ValueError, match="15-minute maximum"):
+        OutputConfig(duration_seconds=901.0)

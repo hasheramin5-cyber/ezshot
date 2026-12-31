@@ -62,15 +62,10 @@ base installs and CI so core stays lightweight).
 | Component | Version / ID | License | Commercial-Safe? | Notes |
 | --- | --- | --- | --- | --- |
 | `sherpa-onnx` + `sherpa-onnx-core` | `2.0.4` | `Apache-2.0` | Yes | Local offline ONNX TTS runtime (optional extra) |
-| Kokoro-82M (`kokoro-int8-multi-lang-v1_0`) | `v1.0` | `Apache-2.0` | Yes | English (`af_heart`, `am_michael`) and Hindi (`hf_alpha`, `hm_omega`) weights; archive includes `espeak-ng-data` (`GPL-3.0-or-later` data files) |
-| `ur_PK-fasih-medium` | `v2` (2026) | `MIT` model card | No (caveat) | v1 was initialized from `hi_IN-rohan-medium` (IIT Madras Indic TTS, no resale). Offered only as a preview; use recorded Urdu audio for commercial work. |
-| Piper `hi_IN-pratham` / `hi_IN-priyamvada` | N/A (not used) | `CC BY-NC-SA 4.0` | No | Audited and excluded in favor of Kokoro Hindi |
-| Piper `en_US-lessac-medium` | N/A (not used) | Blizzard 2013 research terms | No | Audited and excluded in favor of Kokoro English |
-| Meta MMS Urdu (`facebook/mms-tts-urd`) | N/A (not used) | `CC-BY-NC-4.0` | No | Audited and excluded |
+| Kokoro-82M (`kokoro-int8-multi-lang-v1_0`) | `v1.0` | `Apache-2.0` | Yes | Single English voice (`en_af_heart`, Grade A female) |
 
-Honest Urdu finding: no fully clean commercial-safe offline Urdu TTS voice was
-verified during this audit. User-recorded Urdu audio works with full 48 kHz
-mixing, music auto-ducking, loudness normalization, and MP4 sync.
+User-recorded voice clips (`.wav`, `.mp3`, `.m4a`, `.flac`, `.ogg`) also work
+with full 48 kHz mixing, music auto-ducking, loudness normalization, and sync.
 
 ## 3D Models, HDRIs, Textures, and Audio Assets
 

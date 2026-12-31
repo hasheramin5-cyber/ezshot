@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Quality tier profiles for draft, standard, and cinema rendering."""
+"""Quality tier profiles: draft (480p), standard (720p default), cinema (1080p), and 2k."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-QualityTier = Literal["draft", "standard", "cinema"]
+QualityTier = Literal["draft", "standard", "cinema", "2k"]
 RenderEngine = Literal["cycles", "cycles_fast", "eevee"]
 DevicePreference = Literal["auto", "gpu", "cpu"]
 
@@ -32,8 +32,8 @@ class QualityProfile(BaseModel):
 QUALITY_PROFILES: dict[QualityTier, QualityProfile] = {
     "draft": QualityProfile(
         tier="draft",
-        width=960,
-        height=540,
+        width=854,
+        height=480,
         samples=24,
         adaptive_threshold=0.05,
         max_bounces=6,
@@ -46,10 +46,10 @@ QUALITY_PROFILES: dict[QualityTier, QualityProfile] = {
         tier="standard",
         width=1280,
         height=720,
-        samples=72,
-        adaptive_threshold=0.02,
-        max_bounces=10,
-        transmission_bounces=10,
+        samples=48,
+        adaptive_threshold=0.025,
+        max_bounces=8,
+        transmission_bounces=8,
         use_denoising=True,
         motion_blur=True,
         compositor_polish=True,
@@ -58,7 +58,19 @@ QUALITY_PROFILES: dict[QualityTier, QualityProfile] = {
         tier="cinema",
         width=1920,
         height=1080,
-        samples=160,
+        samples=96,
+        adaptive_threshold=0.015,
+        max_bounces=10,
+        transmission_bounces=10,
+        use_denoising=True,
+        motion_blur=True,
+        compositor_polish=True,
+    ),
+    "2k": QualityProfile(
+        tier="2k",
+        width=2560,
+        height=1440,
+        samples=128,
         adaptive_threshold=0.01,
         max_bounces=12,
         transmission_bounces=12,
