@@ -72,18 +72,38 @@ To respect Blender's GPL requirements honestly and unambiguously:
   geometry, frame/timecode overlay, periodic audio sync markers) and require
   explicit user approval after reviewing real benchmark estimates.
 
-## 4. Planned Milestone Order
+## 4. Product Requirements (Added to Roadmap)
+
+1. **Marketplace install & any-agent workflow:** Users install EzShot from a
+   marketplace, connect any AI agent (via `.agents/skills/ezshot/SKILL.md`), and
+   ask for a video in plain words.
+2. **External Export Folder rule:** Before rendering any video, EzShot asks
+   where to save it and never saves user videos inside the EzShot installation
+   folder.
+3. **One-step setup with permission:** `ezshot setup` inspects missing tools
+   (exact versions, download sizes, licenses), asks explicit user permission,
+   and installs only what is approved.
+4. **Reference-video style & existing video editing:** Users can provide a
+   reference video to guide pacing, lighting, and style with their own text,
+   logo, voice, or footage, and can edit existing videos (cut, trim, re-grade,
+   captions, logos, voiceover, music, shot swaps).
+5. **Short, clean, simple documentation:** Keep user-facing docs concise and
+   readable for non-coders.
+
+## 5. Planned Milestone Order
 
 - **M0:** Verified setup (Blender 5.2.3 LTS + FFmpeg 9.1), dual-license split,
   CI, `ezshot doctor --probe-blender`.
-- **M1:** 5-second photorealistic tea shot (still approval -> benchmark ->
-  video approval).
-- **M2:** Full director controls, presets, CC0 asset & `CREDITS.md` manager.
+- **M1:** 5-second photorealistic tea shot (still approval -> engine speed/cost
+  check -> video approval).
+- **M2:** Full director controls, presets, CC0 asset & `CREDITS.md` manager,
+  external export-folder enforcement.
 - **M3:** 48 kHz audio sync engine, recorded voice, EN/UR/HI offline TTS audit
-  and listening samples.
+  and listening samples, reference-video style/edit workflows.
 - **M4:** Full caching, crash/resume tests, low-disk stop test, 10s/1m/5m/30m/60m
   endurance tests (asking before 30m & 60m).
-- **M5:** AI agent skill (`.agents/skills/ezshot/SKILL.md`), `ezshot catalog`,
-  examples, one-step setup, docs.
-- **M6:** Simple local browser UI (`ezshot ui`) and optional cloud GPU plug-in
-  boundary.
+- **M5:** AI agent skill (`.agents/skills/ezshot/SKILL.md`), marketplace
+  packaging, one-step `ezshot setup` with permission, `ezshot catalog`,
+  examples, and short simple docs.
+- **M6:** Simple local browser UI (`ezshot ui`) and optional cloud GPU / AI
+  video plug-in boundary (disabled by default; user opts in before any cost).
