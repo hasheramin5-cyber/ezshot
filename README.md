@@ -57,6 +57,8 @@ Show me a still frame first and ask where to save the video.
 Available now on branch `ezshot`:
 
 - General declarative scene system (`src/ezshot/scene.py` and `renderers/blender_worker/scene_builder.py`) supporting primitives, curve tubes, 3D text, external `.glb`/`.gltf`/`.obj`/`.fbx` models, scatter particles, PBR/procedural/volume materials, HDRI/sky/fog worlds, keyframed animation, and crisp 2D overlays.
+- Auto GPU detection (`OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL`) with CPU fallback, Cycles persistent data in chunk renders, light tree, adaptive sampling, and SHA-256 content-hash chunk caching.
+- Measured on CPU laptop (`1280x720`, 36 spp): Cycles render dropped from `22.47s` to `14.72s` (`1.53x` faster, `30.7%` faster wall time) at `59.31 dB` PSNR parity. Blender accounts for `99.0%` of total time, so Python orchestration was kept simple rather than rewritten in Rust/C++.
 - Agent skill at [`.agents/skills/ezshot/SKILL.md`](./.agents/skills/ezshot/SKILL.md) with `ezshot catalog` and `ezshot validate`, verified with 3 distinct fresh-agent video requests (`monolith`, `neon_alley`, `planet_orbit`).
 - Dual-license isolation: Apache 2.0 core never imports Blender; GPL-3.0-or-later worker runs as a separate subprocess via JSON.
 - Environment checker (`ezshot doctor`) for Python, `uv`, Git, Blender 5.2 LTS, FFmpeg, disk floor, licenses, and headless Cycles readiness.
@@ -66,7 +68,6 @@ Available now on branch `ezshot`:
 
 Next up:
 
-- Auto GPU detection (`OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL`) with CPU fallback and faster chunk rendering.
 - Offline voiceover (English, Hindi, and Urdu audit), recorded voice, music ducking, SFX, and 48 kHz audio sync.
 - Hyperrealistic Chinese dragon (loong) benchmark stills and final 5 second video.
 

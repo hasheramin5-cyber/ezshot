@@ -2,6 +2,15 @@
 
 ## Done
 
+- **Auto GPU detection and speed optimization (branch `feat/gpu-and-speed`):**
+  - Added `renderers/blender_worker/device_manager.py` (GPL-3.0-or-later) checking `OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL` in priority order with CPU fallback, plus `--device auto|gpu|cpu` CLI flag and device reporting in `doctor --probe-blender`.
+  - Enabled Cycles `use_persistent_data` in chunk renders, `use_light_tree`, `adaptive_min_samples`, `auto_scrambling_distance`, and `volume_step_rate` tuning, plus FFmpeg `-preset fast` for draft chunks.
+  - Added SHA-256 content-hash chunk caching (`src/ezshot/cache.py`) so unchanged verified chunks are skipped and edited chunks invalidate cleanly.
+  - Measured before vs after on `minimal_studio.yaml` (CPU laptop, Intel i7-1355U):
+    - `1280x720` @ 36 spp still: `26.999s` wall (`22.469s` Blender) down to `18.722s` wall (`14.718s` Blender), `1.53x` faster Cycles render (`30.7%` faster wall time).
+    - Image parity: MAE `0.0724/255`, PSNR `59.31 dB` (visually identical).
+    - Tiny 12-frame `480x270` chunk: `19.131s` to `18.819s` Blender render (`22.737s` to `23.043s` wall).
+    - Profiling breakdown: Blender accounts for `99.02%` of total wall time (`prep_s=0.0055s`, `ffmpeg=0.264s`, `ffprobe=0.142s`), so rewriting Python orchestration in Rust/C++ was skipped honestly as negligible gain.
 - **General scene system and agent skill (branch `feat/general-scene-and-skill`):**
   - Replaced tea-only schema/worker with general `src/ezshot/scene.py` (Apache-2.0) and `renderers/blender_worker/scene_builder.py` (GPL-3.0-or-later).
   - Added 2D Pillow/FFmpeg overlay compositor (`src/ezshot/overlays.py`), `ezshot catalog`, `ezshot validate`, generalized `ezshot fetch-asset`, interactive external export prompt, and `.agents/skills/ezshot/SKILL.md`.
