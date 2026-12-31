@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EzShot 简单</title>
+  <meta name="description" content="Open, code-first film studio for any AI agent.">
+  <link rel="icon" type="image/svg+xml" href="./assets/ezshot-logo-light.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="timeline-bar" role="navigation" aria-label="Shot timeline">
+    <div class="timeline-inner">
+      <div class="timeline-track">
+        <span class="timeline-fill" id="timeline-fill"></span>
+      </div>
+      <div class="timeline-markers">
+        <a href="#slate" class="tm active" data-section="slate">00:00 SLATE</a>
+        <a href="#compare" class="tm" data-section="compare">00:01 DIFF</a>
+        <a href="#presets" class="tm" data-section="presets">00:02 SHOT</a>
+        <a href="#status" class="tm" data-section="status">00:03 STATE</a>
+        <a href="#start" class="tm" data-section="start">00:04 START</a>
+        <span class="tm-clock" id="timecode">00:00:00:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="page">
+    <header id="slate" class="slate-header">
+      <div class="slate-strip" aria-label="Film slate metadata">
+        <div class="slate-cell"><span class="label">PROD</span><strong>EZSHOT</strong></div>
+        <div class="slate-cell"><span class="label">ROLL</span><strong>01</strong></div>
+        <div class="slate-cell"><span class="label">SCENE</span><strong>01A</strong></div>
+        <div class="slate-cell"><span class="label">RATE</span><strong>24 FPS</strong></div>
+        <div class="slate-cell"><span class="label">FRAME</span><strong>16:9</strong></div>
+        <div class="slate-cell slate-action">
+          <button type="button" id="theme-toggle" class="btn-mono" aria-label="Switch color theme">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span id="theme-label">DARK</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero">
+        <img
+          id="brand-logo"
+          class="brand-logo"
+          src="./assets/ezshot-logo-light.svg"
+          data-light="./assets/ezshot-logo-light.svg"
+          data-dark="./assets/ezshot-logo-dark.svg"
+          alt="EZSHOT 简单"
+        >
+        <p class="subtitle">
+          Open, code-first film studio for any AI agent. Describe a shot, pick an export folder, render real video.
+        </p>
+        <div class="hero-links">
+          <a class="btn-primary" href="#start">QUICK START</a>
+          <a class="btn-mono" href="#presets">VIEW PRESETS</a>
+          <a class="btn-mono" href="https://github.com/hasheramin5-cyber/ezshot">SOURCE</a>
+        </div>
+      </div>
+
+      <div class="notice">
+        <span class="tag-planned">PREVIEW</span>
+        Static preview page. Repo is currently private and this site is not published yet. All frames shown below are real renders from Blender 5.2.3 LTS on CPU.
+      </div>
+    </header>
+
+    <main>
+      <section id="compare" class="block">
+        <div class="section-head">
+          <h2>01 / Before and After</h2>
+          <div class="switch-row" role="tablist" aria-label="Comparison pairs">
+            <button type="button" class="tab-btn active" data-pair="draft_vs_final">DRAFT V1 VS FINAL</button>
+            <button type="button" class="tab-btn" data-pair="eevee_vs_cycles">EEVEE VS CYCLES FAST</button>
+          </div>
+        </div>
+
+        <p id="compare-caption" class="lead">
+          Same Option A shot (1280x720). Automated QA caught 22.9% highlight clipping, milky scatter in the tea, and solid steam in Draft v1.
+        </p>
+
+        <div class="slider-frame" id="slider-frame">
+          <img
+            id="compare-after"
+            src="./assets/renders/option_a_golden_backlight.png"
+            alt="Refined Cycles Option A tea still"
+            draggable="false"
+          >
+          <div class="slider-before" id="slider-before">
+            <img
+              id="compare-before"
+              src="./assets/renders/opt_a_draft_v1.png"
+              alt="Early Draft v1 tea still"
+              draggable="false"
+            >
+          </div>
+          <div class="slider-line" id="slider-line" aria-hidden="true">
+            <span class="slider-knob"></span>
+          </div>
+          <span class="frame-badge badge-left" id="label-before">DRAFT V1 (25.3s)</span>
+          <span class="frame-badge badge-right" id="label-after">CYCLES 96 SPP (272.7s)</span>
+          <input
+            type="range"
+            id="compare-range"
+            class="slider-input"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Drag to compare before and after render"
+          >
+        </div>
+
+        <div class="spec-grid three-col">
+          <div class="spec-box">
+            <span class="label">CYCLES 96 SPP</span>
+            <strong>272.72s</strong>
+            <span class="meta">Caustics on. Cleanest glass, tea, and steam.</span>
+          </div>
+          <div class="spec-box accent-top">
+            <span class="label">CYCLES FAST 36 SPP</span>
+            <strong>110.83s</strong>
+            <span class="meta">2.46x faster. Nearly identical still quality.</span>
+          </div>
+          <div class="spec-box">
+            <span class="label">EEVEE RAYTRACED</span>
+            <strong>92.94s</strong>
+            <span class="meta">Nested glass and tea render opaque black.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="presets" class="block">
+        <div class="section-head">
+          <h2>02 / Camera and Light Presets</h2>
+          <div class="switch-row" role="tablist" aria-label="Tea shot presets">
+            <button type="button" class="tab-btn active" data-preset="a">OPTION A</button>
+            <button type="button" class="tab-btn" data-preset="b">OPTION B</button>
+            <button type="button" class="tab-btn" data-preset="c">OPTION C</button>
+          </div>
+        </div>
+
+        <div class="preset-layout">
+          <figure class="preset-media">
+            <img
+              id="preset-img"
+              src="./assets/renders/option_a_golden_backlight.png"
+              alt="Option A golden backlight tea render"
+            >
+            <figcaption id="preset-note">
+              85mm telephoto, f/2.2, warm 3600K 3/4 backlight. Passed QA with zero warnings.
+            </figcaption>
+          </figure>
+
+          <div class="preset-side">
+            <table class="spec-table">
+              <tbody>
+                <tr><th>LENS</th><td id="preset-lens">85mm, f/2.2</td></tr>
+                <tr><th>KEY LIGHT</th><td id="preset-light">3600K, 56W, 146 deg</td></tr>
+                <tr><th>WOOD</th><td id="preset-wood">walnut (roughness 0.27)</td></tr>
+                <tr><th>CPU TIME</th><td id="preset-time">272.72s (1280x720, 96 spp)</td></tr>
+                <tr><th>QA</th><td id="preset-qa">PASS, clipped 4.74%</td></tr>
+              </tbody>
+            </table>
+
+            <div class="code-box">
+              <div class="code-head">
+                <span id="preset-file">examples/tea_shot/option_a_golden_backlight.yaml</span>
+                <button type="button" class="copy-btn" data-copy-target="preset-yaml">COPY</button>
+              </div>
+              <pre><code id="preset-yaml">camera:
+  lens_mm: 85.0
+  f_stop: 2.2
+lighting:
+  preset: golden_backlight
+  key_temp_k: 3600.0
+  key_energy: 56.0
+scene:
+  wood_tone: walnut
+  tea_absorption_density: 92.0</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="status" class="block">
+        <div class="section-head">
+          <h2>03 / Live vs Planned</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Dual-License Boundary</h3>
+            <p>Apache 2.0 core never imports Blender. GPL 3.0 worker runs as a separate subprocess exchanging JSON files. Enforced by CI.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Doctor and Subprocess Probe</h3>
+            <p>Checks Python, uv, Git, Blender 5.2 LTS, FFmpeg 9.1, disk floor, licenses, and live headless Cycles readiness.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-live">LIVE</span>
+            <h3>Multi-Platform CI</h3>
+            <p>Automated lint, format, unit tests, and license checks run on Ubuntu and Windows for branch <code>ezshot</code>.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>CC0 Realism Upgrade</h3>
+            <p>Replace procedural table and wall surfaces with CC0 photo textures, interior HDRI, and real props with recorded credits.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>External Export Folder</h3>
+            <p>Ask where to save every render before starting. Never store user videos inside the EzShot install folder.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>Marketplace and Setup</h3>
+            <p>One-step setup that asks permission before installing tools, plus marketplace packaging and agent skill docs.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>Reference Style and Editing</h3>
+            <p>Match pacing and look from a reference video using your own text, logo, voice, or footage. Edit existing clips.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>Audio and EN / UR / HI Voice</h3>
+            <p>Frame-locked 48 kHz audio, your own recorded voice, and audited offline TTS samples before choosing an engine.</p>
+          </article>
+          <article class="feature-card">
+            <span class="tag-planned">PLANNED</span>
+            <h3>60-Minute Chunk Pipeline</h3>
+            <p>Encode, verify, and delete each chunk's temp frames. Resume after crashes and ask before 30m or 60m tests.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="start" class="block">
+        <div class="section-head">
+          <h2>04 / Quick Start and Agent Prompt</h2>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>WINDOWS SETUP (POWERSHELL)</span>
+            <button type="button" class="copy-btn" data-copy-target="cmd-install">COPY</button>
+          </div>
+          <pre><code id="cmd-install">winget install --id BlenderFoundation.Blender --exact --version 5.2.3
+winget install --id Gyan.FFmpeg --exact
+uv sync --dev
+uv run ezshot doctor --probe-blender</code></pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>EXAMPLE AGENT PROMPT</span>
+            <button type="button" class="copy-btn" data-copy-target="prompt-sample">COPY</button>
+          </div>
+          <pre><code id="prompt-sample">Make a 5 second shot of a glass cup of hot tea on a walnut table.
+Warm morning window light from behind, 85mm lens, slow push in.
+Show me a still frame first and ask where to save the video.</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>EZSHOT 简单</strong>
+        <span>Apache 2.0 core. GPL-3.0-or-later Blender worker.</span>
+      </div>
+      <div>
+        <span>Default branch: <code>ezshot</code></span>
+        <span class="footer-sep">/</span>
+        <a href="https://github.com/hasheramin5-cyber/ezshot">GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
