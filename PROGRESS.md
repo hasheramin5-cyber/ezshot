@@ -2,6 +2,16 @@
 
 ## Done
 
+- **Hybrid Chinese dragon (loong) benchmark stills (branch `feat/dragon-benchmark-stills`):**
+  - Fetched CC0 Poly Haven sky HDRI (`the_sky_is_on_fire`, recorded in `CREDITS.md`).
+  - Added `src/ezshot/dragon_preset.py` (Apache-2.0, supports optional `external_mesh_path` for downloaded CC-BY/CC0 `.glb` dragons) and `renderers/blender_worker/dragon_lookdev.py` (GPL-3.0-or-later).
+  - Iterated v1 to v2 on 2 `1280x720` (28 spp, `cycles_fast`) stills saved outside the repo:
+    - `dragon_still_1_golden_cloud.png`: `212.35s` wall (`208.65s` Blender), QA PASS (`mean_luma=0.4159`, `clipped=1.23%`, `sharpness=217.39`).
+    - `dragon_still_2_storm_serpent.png`: `273.97s` wall (`269.65s` Blender), QA PASS (`mean_luma=0.3302`, `clipped=0.03%`, `sharpness=292.58`).
+  - Kept zero sample media in `README.md` and `docs/` pending user approval of the final dragon video.
+  - Honest look-dev note: v2 improves scales, framing, and mood greatly over v1, but still reads clearly procedural/stylized (smooth unscaled lower jaw, cone fangs, glowing flat eyes without cornea/iris depth, tube-like mane/dorsal spines, smooth antlers, thin limbs, soft oval cloud glow, and faint HDRI horizon silhouette on far left).
+  - Free CC-BY Sketchfab high-poly dragon `.glb` models found for optional upgrade (require Sketchfab account download, not committed to Git): `Dragon with pearl` by `E_G_` (499k verts), `Eastern dragon` by `Bourbono` (124k verts), `chinesischer+drache+3d-modell` by `s8819296` (500k verts).
+  - Measured 5s video estimate at `1280x720` 28 spp on this laptop CPU: ~7.1 hours (`golden_cloud_break`) to ~9.1 hours (`storm_serpent_rim`) at 24 fps (120 frames).
 - **Voice, audio mixing, and 48 kHz sync (branch `feat/voice-and-audio`):**
   - Added optional `voice` extra (`sherpa-onnx 2.0.4`, Apache-2.0) in `pyproject.toml` so base installs and CI remain lightweight.
   - Added `src/ezshot/audio.py` (48 kHz stereo mixer, smooth `-10 dB` music ducking under voice, BS.1770 `loudnorm`, MP4 mux, `ffprobe` sync check), `src/ezshot/phonemize.py` (pure-Python Apache-2.0 Devanagari and Urdu rule-based IPA), and `src/ezshot/voice.py` (`ezshot voices`, `ezshot speak`).
@@ -47,9 +57,9 @@
 
 ## Next
 
-- Publish public repository, GitHub Pages from `docs/` on `ezshot`, and pre-release `v0.1.0-alpha.1`.
-- Wait for user choice on the **Chinese dragon (loong)** main benchmark path (licensed 3D model, AI 3D generation, procedural code, AI video, or hybrid) before creating dragon stills.
-- Wait for permission before installing offline TTS packages (`piper-tts` / `kokoro`) to generate English, Urdu, and Hindi voice samples.
+- Wait for user review of the v2 Chinese dragon benchmark stills (and choice on supplying a free CC-BY Sketchfab `.glb` dragon model, or approving a draft render) before rendering any 5-second dragon video.
+- Wait for user review of the 4 generated audio samples (`sample_en.wav`, `sample_hi.wav`, `sample_ur_fasih_caveat.wav`, `sample_mixed_sync_demo.mp4`).
+- Review the 4 open major Dependabot PRs (#8 to #11) before merging.
 
 ## Problems
 

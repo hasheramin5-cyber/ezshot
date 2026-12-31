@@ -249,6 +249,9 @@ class AudioTrackSpec(_StrictModel):
     voice: str | None = None
 
 
+DragonPreset = Literal["golden_cloud_break", "storm_serpent_rim"]
+
+
 class GeneralSceneConfig(_StrictModel):
     """Complete scene description supporting arbitrary subjects and styles."""
 
@@ -258,6 +261,7 @@ class GeneralSceneConfig(_StrictModel):
     lights: list[LightSpec] = Field(default_factory=list)
     overlays: list[TextOverlaySpec] = Field(default_factory=list)
     audio: list[AudioTrackSpec] = Field(default_factory=list)
+    dragon_preset: DragonPreset | None = None
 
 
 def get_scene_catalog() -> dict[str, Any]:
