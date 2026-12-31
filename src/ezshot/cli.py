@@ -124,8 +124,9 @@ def still(
     project_file: Annotated[Path, typer.Argument(help="Path to film project YAML file.")],
     at: Annotated[float, typer.Option("--at", help="Timestamp in seconds.")] = 1.0,
     quality: Annotated[
-        QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
-    ] = "draft",
+        QualityTier,
+        typer.Option("--quality", help="draft (480p), standard (720p), cinema (1080p), or 2k."),
+    ] = "standard",
     out: Annotated[Path, typer.Option("--out", help="Output PNG path.")] = ...,  # type: ignore[assignment]
     overrides: Annotated[
         list[str] | None,
@@ -223,11 +224,11 @@ def benchmark(
         kind = "MEASURED" if sample.measured else "ESTIMATE"
         est_5s = sample.projected_minutes.get("5s", 0.0)
         est_1m = sample.projected_minutes.get("1m", 0.0)
-        est_60m = sample.projected_minutes.get("60m", 0.0)
+        est_15m = sample.projected_minutes.get("15m", 0.0)
         typer.echo(
             f"[{kind}] {sample.tier.upper():8s} {sample.width}x{sample.height} "
             f"@ {sample.samples} spp: {sample.seconds_per_frame:.2f}s/frame | "
-            f"5s={est_5s:.1f}m | 1m={est_1m:.1f}m | 60m={est_60m:.0f}m"
+            f"5s={est_5s:.1f}m | 1m={est_1m:.1f}m | 15m={est_15m:.0f}m"
         )
         if sample.estimation_note:
             typer.echo(f"           {sample.estimation_note}")
@@ -241,8 +242,9 @@ def render(
         typer.Option("--export", help="Export folder outside the EzShot install folder."),
     ] = None,
     quality: Annotated[
-        QualityTier, typer.Option("--quality", help="draft, standard, or cinema.")
-    ] = "draft",
+        QualityTier,
+        typer.Option("--quality", help="draft (480p), standard (720p), cinema (1080p), or 2k."),
+    ] = "standard",
     engine: Annotated[
         RenderEngine | None,
         typer.Option("--engine", help="Override render engine: cycles, cycles_fast, or eevee."),
@@ -309,15 +311,14 @@ def fetch_asset(
 
 @app.command()
 def voices() -> None:
-    """List offline TTS voices with exact licenses and commercial-safety status."""
-    from ezshot.voice import URDU_HONEST_NOTE, list_voices
+    """List the supported English offline TTS voice and its license."""
+    from ezshot.voice import list_voices
 
-    typer.echo("EzShot offline voices (sherpa-onnx Apache-2.0 engine):")
+    typer.echo("EzShot offline English voice (sherpa-onnx Apache-2.0 engine):")
     for entry in list_voices():
         safe = "COMMERCIAL OK" if entry.commercial_safe else "CAVEAT"
         typer.echo(f"  [{safe:13s}] {entry.voice_id:16s} ({entry.language}) {entry.license}")
-    typer.echo("")
-    typer.echo(f"Urdu status: {URDU_HONEST_NOTE}")
+        typer.echo(f"                  {entry.label}")
 
 
 @app.command()

@@ -77,7 +77,7 @@ ezshot render "<export_dir>\project.yaml" --export "<export_dir>" --quality draf
 
 EzShot encodes each chunk, verifies frame count and resolution with `ffprobe`, deletes temporary PNGs after verification, composites any 2D overlays, mixes/ducks/muxes any `scene.audio` tracks at 48 kHz, and supports crash-safe resume.
 
-### 6. Offline Voices (Optional Extra)
+### 6. Offline English Voice (Optional Extra)
 
 ```powershell
 ezshot voices
@@ -85,5 +85,6 @@ ezshot speak "Your line here" --voice en_af_heart --out "<export_dir>\vo.wav"
 ```
 
 - Install optional voice extra with `uv sync --dev --extra voice` (`sherpa-onnx`, Apache 2.0).
-- English (`en_af_heart`, `en_am_michael`) and Hindi (`hi_hf_alpha`, `hi_hm_omega`) use Apache 2.0 Kokoro-82M.
-- No fully clean commercial-safe offline Urdu TTS voice was verified (`ur_fasih_medium` carries an inherited `hi_IN-rohan-medium` v1 base caveat). For commercial Urdu narration, ask the user for a recorded `.wav`/`.mp3`/`.m4a` clip and attach it as `kind: recording`.
+- One natural commercial-safe English voice (`en_af_heart`, Kokoro-82M Apache 2.0).
+- Maximum video length is 15 minutes (900 seconds).
+- Default final quality is `standard` (`1280x720`). `draft` (`854x480`), `cinema` (`1920x1080`), and `2k` (`2560x1440`) are also available.

@@ -2,6 +2,10 @@
 
 ## Done
 
+- **English-only voice, 15m max cap, and 720p default (branch `feat/en-voice-15m-720p`):**
+  - Removed Urdu and Hindi TTS, `src/ezshot/phonemize.py`, and extra voices; kept one natural Apache-2.0 English voice (`en_af_heart`, Kokoro-82M via `sherpa-onnx`).
+  - Enforced 15-minute (900s) maximum video duration in `OutputConfig` with a clear validation message.
+  - Updated quality tiers: `draft` (`854x480`), `standard` (`1280x720` default), `cinema` (`1920x1080` option), `2k` (`2560x1440` option).
 - **Hybrid Chinese dragon (loong) benchmark stills (branch `feat/dragon-benchmark-stills`):**
   - Fetched CC0 Poly Haven sky HDRI (`the_sky_is_on_fire`, recorded in `CREDITS.md`).
   - Added `src/ezshot/dragon_preset.py` (Apache-2.0, supports optional `external_mesh_path` for downloaded CC-BY/CC0 `.glb` dragons) and `renderers/blender_worker/dragon_lookdev.py` (GPL-3.0-or-later).

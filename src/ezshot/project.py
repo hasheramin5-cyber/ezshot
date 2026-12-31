@@ -16,13 +16,26 @@ class _StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+MAX_DURATION_SECONDS = 900.0
+
+
 class OutputConfig(_StrictModel):
-    """Output timing and chunking settings."""
+    """Output timing and chunking settings (15 minutes maximum)."""
 
     fps: int = Field(default=24, gt=0, le=120)
     duration_seconds: float = Field(default=5.0, gt=0)
     aspect_ratio: str = Field(default="16:9")
     chunk_seconds: float = Field(default=2.5, gt=0)
+
+    @field_validator("duration_seconds")
+    @classmethod
+    def _enforce_max_duration(cls, value: float) -> float:
+        if value > MAX_DURATION_SECONDS:
+            raise ValueError(
+                f"Video length {value:g}s exceeds the 15-minute maximum "
+                f"({int(MAX_DURATION_SECONDS)} seconds). Split longer videos into separate parts."
+            )
+        return value
 
     @property
     def total_frames(self) -> int:

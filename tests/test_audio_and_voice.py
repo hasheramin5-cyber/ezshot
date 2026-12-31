@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tests for 48 kHz audio mixing, auto-ducking, mux verification, and voice licenses."""
+"""Tests for 48 kHz audio mixing, auto-ducking, mux verification, and English voice license."""
 
 from __future__ import annotations
 
@@ -19,24 +19,8 @@ from ezshot.audio import (
     write_wav_f32_stereo,
 )
 from ezshot.paths import find_ffmpeg_executable
-from ezshot.phonemize import hindi_to_ipa, ipa_to_codepoint_sentences, urdu_to_ipa
 from ezshot.scene import AudioTrackSpec
-from ezshot.voice import get_voice, list_voices
-
-
-def test_phonemizers_convert_hindi_and_urdu_to_ipa() -> None:
-    hi = hindi_to_ipa("नमस्ते। अपनी फिल्म बनाएं।")
-    assert "nəməst" in hi
-    assert "." in hi
-
-    ur = urdu_to_ipa("خوش آمدید۔ اپنی فلم سادہ الفاظ میں بیان کریں۔")
-    assert "xuʃ" in ur
-    assert "fɪlm" in ur
-
-    sents = ipa_to_codepoint_sentences(
-        "xuʃ aːmədiːd. fɪlm.", {"x", "u", "ʃ", "a", "ː", "m", "ə", "d", "i", "f", "ɪ", "l", "."}
-    )
-    assert len(sents) == 2
+from ezshot.voice import DEFAULT_VOICE_ID, get_voice, list_voices
 
 
 def _sine_wav(path: Path, freq_hz: float, duration_s: float, amp: float = 0.4) -> Path:
@@ -46,24 +30,22 @@ def _sine_wav(path: Path, freq_hz: float, duration_s: float, amp: float = 0.4) -
     return write_wav_f32_stereo(stereo, path)
 
 
-def test_voice_catalog_audits_licenses_and_urdu_caveat() -> None:
+def test_voice_catalog_is_single_english_apache_voice() -> None:
     voices = list_voices()
-    langs = {v.language for v in voices}
-    assert {"en", "hi", "ur"}.issubset(langs)
+    assert len(voices) == 1
+    entry = get_voice(DEFAULT_VOICE_ID)
+    assert entry.voice_id == "en_af_heart"
+    assert entry.language == "en"
+    assert entry.commercial_safe is True
+    assert entry.license == "Apache-2.0"
 
-    assert get_voice("en_af_heart").commercial_safe is True
-    assert get_voice("en_af_heart").license == "Apache-2.0"
-    assert get_voice("hi_hf_alpha").commercial_safe is True
-
-    urdu = get_voice("ur_fasih_medium")
-    assert urdu.commercial_safe is False
-    assert "hi_IN-rohan-medium" in urdu.notes
+    with pytest.raises(ValueError, match="Unknown voice"):
+        get_voice("unknown_voice")
 
 
 def test_music_ducking_reduces_level_during_voice() -> None:
     total = SAMPLE_RATE * 2
     voice_bus = np.zeros((total, 2), dtype=np.float32)
-    # Active voice between 0.5s and 1.5s.
     t = np.arange(SAMPLE_RATE, dtype=np.float32) / float(SAMPLE_RATE)
     tone = 0.35 * np.sin(2.0 * np.pi * 220.0 * t)
     voice_bus[SAMPLE_RATE // 2 : SAMPLE_RATE + SAMPLE_RATE // 2, 0] = tone
