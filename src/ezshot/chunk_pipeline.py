@@ -13,6 +13,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field
 
 from ezshot.config import MIN_FREE_DISK_GB
+from ezshot.overlays import apply_overlays_to_video
 from ezshot.paths import find_ffmpeg_executable, find_repo_root
 from ezshot.project import FilmProject
 from ezshot.quality import QualityTier, RenderEngine, resolve_quality_profile
@@ -323,7 +324,18 @@ def render_project_chunked(
         ordered_segments.append(segment_path)
 
     final_mp4 = export_dir / f"{project.name}_{quality}.mp4"
-    concatenate_segments(ordered_segments, final_mp4)
+    if project.scene.overlays:
+        raw_mp4 = work_dir / f"{project.name}_{quality}_raw.mp4"
+        concatenate_segments(ordered_segments, raw_mp4)
+        apply_overlays_to_video(
+            raw_mp4,
+            final_mp4,
+            project.scene.overlays,
+            width=profile.width,
+            height=profile.height,
+        )
+    else:
+        concatenate_segments(ordered_segments, final_mp4)
     verify_video_with_ffprobe(
         video_path=final_mp4,
         expected_frames=project.output.total_frames,

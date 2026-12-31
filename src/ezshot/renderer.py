@@ -9,9 +9,10 @@ import tempfile
 import time
 from pathlib import Path
 
-from ezshot.assets_manager import load_cached_tea_assets
+from ezshot.assets_manager import load_all_cached_assets
 from ezshot.config import MIN_FREE_DISK_GB, load_pinned_versions
 from ezshot.doctor import collect_system_specs
+from ezshot.overlays import apply_overlays_to_image
 from ezshot.paths import (
     find_blender_executable,
     find_blender_worker_script,
@@ -150,7 +151,7 @@ def render_still(
             profile=profile,
             at_seconds=at_seconds,
             output_png=str(out_png),
-            assets=load_cached_tea_assets(root),
+            assets=load_all_cached_assets(root),
         )
         write_json_model(request, spec_path)
         _run_blender_worker(
@@ -165,6 +166,8 @@ def render_still(
 
     if not out_png.is_file():
         raise RenderError(f"Blender worker succeeded but output PNG missing: {out_png}")
+    if project.scene.overlays:
+        apply_overlays_to_image(out_png, project.scene.overlays, at_seconds)
     return result
 
 
@@ -208,7 +211,7 @@ def render_chunk_frames(
             frame_start=frame_start,
             frame_end=frame_end,
             output_dir=str(output_dir),
-            assets=load_cached_tea_assets(root),
+            assets=load_all_cached_assets(root),
         )
         request.validate_frame_range()
         write_json_model(request, spec_path)

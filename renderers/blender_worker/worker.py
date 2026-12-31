@@ -16,7 +16,7 @@ from pathlib import Path
 
 import bpy
 
-# Ensure sibling tea_scene.py is importable when Blender runs this script via --python.
+# Ensure sibling modules are importable when Blender runs this script via --python.
 _WORKER_DIR = str(Path(__file__).resolve().parent)
 if _WORKER_DIR not in sys.path:
     sys.path.insert(0, _WORKER_DIR)
@@ -68,7 +68,7 @@ def _collect_probe() -> dict[str, object]:
 
 
 def _render_still(spec_path: Path) -> dict[str, object]:
-    from tea_scene import build_tea_scene
+    from scene_builder import build_scene
 
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     project = spec["project"]
@@ -81,7 +81,7 @@ def _render_still(spec_path: Path) -> dict[str, object]:
     frame_index = max(1, round(at_seconds * fps) + 1)
 
     t0 = time.perf_counter()
-    scene = build_tea_scene(project, profile, at_seconds, assets=spec.get("assets") or {})
+    scene = build_scene(project, profile, at_seconds, assets=spec.get("assets") or {})
     scene.render.filepath = str(output_png)
     bpy.ops.render.render(write_still=True)
     elapsed = time.perf_counter() - t0
@@ -100,7 +100,7 @@ def _render_still(spec_path: Path) -> dict[str, object]:
 
 
 def _render_chunk(spec_path: Path) -> dict[str, object]:
-    from tea_scene import build_tea_scene, update_tea_scene_for_time
+    from scene_builder import build_scene, update_scene_for_time
 
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     project = spec["project"]
@@ -115,11 +115,11 @@ def _render_chunk(spec_path: Path) -> dict[str, object]:
     rendered_files: list[str] = []
     t0 = time.perf_counter()
     first_time = (frame_start - 1) / float(fps)
-    scene = build_tea_scene(project, profile, first_time, assets=assets)
+    scene = build_scene(project, profile, first_time, assets=assets)
     for frame_idx in range(frame_start, frame_end + 1):
         at_seconds = (frame_idx - 1) / float(fps)
         if frame_idx > frame_start:
-            update_tea_scene_for_time(scene, project, at_seconds)
+            update_scene_for_time(scene, project, at_seconds)
         out_png = output_dir / f"frame_{frame_idx:04d}.png"
         scene.render.filepath = str(out_png)
         bpy.ops.render.render(write_still=True)
