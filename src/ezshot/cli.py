@@ -18,7 +18,7 @@ from ezshot.doctor import DoctorReport, run_doctor
 from ezshot.inspect_frame import inspect_frame
 from ezshot.paths import find_repo_root
 from ezshot.project import load_project
-from ezshot.quality import QualityTier, RenderEngine
+from ezshot.quality import DevicePreference, QualityTier, RenderEngine
 from ezshot.renderer import render_still, run_benchmark
 from ezshot.scene import get_scene_catalog
 
@@ -135,6 +135,10 @@ def still(
         RenderEngine | None,
         typer.Option("--engine", help="Override render engine: cycles, cycles_fast, or eevee."),
     ] = None,
+    device: Annotated[
+        DevicePreference | None,
+        typer.Option("--device", help="Compute device: auto, gpu, or cpu."),
+    ] = None,
     samples: Annotated[
         int | None, typer.Option("--samples", help="Override Cycles sample count.")
     ] = None,
@@ -154,10 +158,12 @@ def still(
         samples_override=samples,
         resolution_override=res_override,
         engine_override=engine,
+        device_override=device,
     )
     typer.echo(
-        f"Rendered {result.output_png} [{result.engine}] ({result.width}x{result.height}, "
-        f"{result.samples} samples) in {result.elapsed_seconds:.2f}s"
+        f"Rendered {result.output_png} [{result.engine}/{result.compute_backend}] "
+        f"({result.width}x{result.height}, {result.samples} samples) "
+        f"in {result.elapsed_seconds:.2f}s"
     )
 
 
@@ -241,6 +247,10 @@ def render(
         RenderEngine | None,
         typer.Option("--engine", help="Override render engine: cycles, cycles_fast, or eevee."),
     ] = None,
+    device: Annotated[
+        DevicePreference | None,
+        typer.Option("--device", help="Compute device: auto, gpu, or cpu."),
+    ] = None,
     samples: Annotated[
         int | None, typer.Option("--samples", help="Override Cycles sample count.")
     ] = None,
@@ -273,6 +283,7 @@ def render(
         samples_override=samples,
         resolution_override=res_override,
         engine_override=engine,
+        device_override=device,
     )
     typer.echo(f"Finished video written to {final_mp4}")
 

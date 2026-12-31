@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 QualityTier = Literal["draft", "standard", "cinema"]
 RenderEngine = Literal["cycles", "cycles_fast", "eevee"]
+DevicePreference = Literal["auto", "gpu", "cpu"]
 
 
 class QualityProfile(BaseModel):
@@ -16,6 +17,7 @@ class QualityProfile(BaseModel):
 
     tier: QualityTier
     engine: RenderEngine = "cycles"
+    device: DevicePreference = "auto"
     width: int = Field(gt=0)
     height: int = Field(gt=0)
     samples: int = Field(gt=0)
@@ -72,8 +74,9 @@ def resolve_quality_profile(
     samples_override: int | None = None,
     resolution_override: tuple[int, int] | None = None,
     engine_override: RenderEngine | None = None,
+    device_override: DevicePreference | None = None,
 ) -> QualityProfile:
-    """Return a QualityProfile with optional samples, resolution, or engine overrides."""
+    """Return a QualityProfile with optional samples, resolution, engine, or device overrides."""
     profile = QUALITY_PROFILES[tier]
     updates: dict[str, int | str] = {}
     if samples_override is not None:
@@ -88,4 +91,6 @@ def resolve_quality_profile(
         updates["height"] = height
     if engine_override is not None:
         updates["engine"] = engine_override
+    if device_override is not None:
+        updates["device"] = device_override
     return profile.model_copy(update=updates) if updates else profile

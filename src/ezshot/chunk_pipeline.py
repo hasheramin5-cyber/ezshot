@@ -12,11 +12,13 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field
 
+from ezshot.assets_manager import load_all_cached_assets
+from ezshot.cache import compute_chunk_content_hash
 from ezshot.config import MIN_FREE_DISK_GB
 from ezshot.overlays import apply_overlays_to_video
 from ezshot.paths import find_ffmpeg_executable, find_repo_root
 from ezshot.project import FilmProject
-from ezshot.quality import QualityTier, RenderEngine, resolve_quality_profile
+from ezshot.quality import DevicePreference, QualityTier, RenderEngine, resolve_quality_profile
 from ezshot.renderer import RenderError, ensure_disk_floor, render_chunk_frames
 
 
@@ -57,6 +59,7 @@ class VerifiedChunk(BaseModel):
     frame_count: int
     segment_path: str
     frames_deleted: bool
+    content_hash: str | None = None
 
 
 class RenderCheckpoint(BaseModel):
@@ -107,6 +110,7 @@ def encode_chunk_with_ffmpeg(
     fps: int,
     segment_path: Path,
     ffmpeg_bin: Path | None = None,
+    preset: str = "medium",
 ) -> Path:
     """Encode PNG sequence chunk_frames/frame_%04d.png into an H.264 MP4 segment."""
     exe = ffmpeg_bin or find_ffmpeg_executable("ffmpeg")
@@ -126,7 +130,7 @@ def encode_chunk_with_ffmpeg(
         "-c:v",
         "libx264",
         "-preset",
-        "medium",
+        preset,
         "-crf",
         "16",
         "-pix_fmt",
@@ -241,12 +245,14 @@ def render_project_chunked(
     samples_override: int | None = None,
     resolution_override: tuple[int, int] | None = None,
     engine_override: RenderEngine | None = None,
+    device_override: DevicePreference | None = None,
     min_free_gb: float = MIN_FREE_DISK_GB,
     chunk_render_fn: ChunkRenderFn | None = None,
     repo_root: Path | None = None,
 ) -> Path:
     """Render project chunk by chunk, encode, verify, delete temp frames, then assemble."""
-    export_dir = ensure_external_export_dir(export_dir, repo_root=repo_root)
+    root = repo_root or find_repo_root()
+    export_dir = ensure_external_export_dir(export_dir, repo_root=root)
     work_dir = export_dir / ".work" / f"{project.name}_{quality}"
     segments_dir = work_dir / "segments"
     checkpoint_path = work_dir / "checkpoint.json"
@@ -257,7 +263,10 @@ def render_project_chunked(
         samples_override=samples_override,
         resolution_override=resolution_override,
         engine_override=engine_override,
+        device_override=device_override,
     )
+    assets = load_all_cached_assets(root)
+    encode_preset = "fast" if quality == "draft" else "medium"
     chunks = split_chunks(
         total_frames=project.output.total_frames,
         fps=project.output.fps,
@@ -268,8 +277,19 @@ def render_project_chunked(
     ordered_segments: list[Path] = []
     for chunk in chunks:
         segment_path = segments_dir / f"{chunk.chunk_id}.mp4"
+        chunk_hash = compute_chunk_content_hash(
+            project.model_dump(),
+            profile.model_dump(),
+            chunk.frame_start,
+            chunk.frame_end,
+            assets=assets,
+        )
         existing = checkpoint.completed_chunks.get(chunk.chunk_id)
-        if existing and Path(existing.segment_path).is_file():
+        if (
+            existing
+            and existing.content_hash == chunk_hash
+            and Path(existing.segment_path).is_file()
+        ):
             ordered_segments.append(Path(existing.segment_path))
             continue
 
@@ -292,8 +312,9 @@ def render_project_chunked(
                 samples_override=samples_override,
                 resolution_override=resolution_override,
                 engine_override=engine_override,
+                device_override=device_override,
                 min_free_gb=min_free_gb,
-                repo_root=repo_root,
+                repo_root=root,
             )
 
         encode_chunk_with_ffmpeg(
@@ -301,6 +322,7 @@ def render_project_chunked(
             frame_start=chunk.frame_start,
             fps=project.output.fps,
             segment_path=segment_path,
+            preset=encode_preset,
         )
         verify_video_with_ffprobe(
             video_path=segment_path,
@@ -319,6 +341,7 @@ def render_project_chunked(
             frame_count=chunk.frame_count,
             segment_path=str(segment_path),
             frames_deleted=True,
+            content_hash=chunk_hash,
         )
         _save_checkpoint_atomic(checkpoint, checkpoint_path)
         ordered_segments.append(segment_path)

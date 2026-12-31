@@ -40,6 +40,8 @@ class ProbeResult(BaseModel):
     blender_version_tuple: list[int] = Field(min_length=3, max_length=3)
     cycles_available: bool
     compute_devices: list[ComputeDevice] = Field(default_factory=list)
+    selected_backend: str = "CPU"
+    selected_device: str = "CPU"
 
 
 class ShotRenderSpec(BaseModel):
@@ -85,6 +87,8 @@ class StillRenderResult(BaseModel):
     elapsed_seconds: float = Field(ge=0.0)
     blender_version: str
     engine: str = "CYCLES"
+    compute_device: str = "CPU"
+    compute_backend: str = "CPU"
 
 
 class ChunkRenderRequest(BaseModel):
@@ -114,6 +118,8 @@ class ChunkRenderResult(BaseModel):
     frame_end: int
     rendered_files: list[str] = Field(default_factory=list)
     elapsed_seconds: float = Field(ge=0.0)
+    compute_device: str = "CPU"
+    compute_backend: str = "CPU"
 
 
 class BenchmarkSample(BaseModel):
