@@ -1,0 +1,74 @@
+name: showcase_red_black_white
+description: Reusable deep-red, obsidian-black, and pure-white cinematic lighting preset.
+
+output:
+  fps: 24
+  duration_seconds: 5.0
+  aspect_ratio: "16:9"
+  chunk_seconds: 2.5
+
+camera:
+  lens_mm: 70.0
+  f_stop: 3.2
+  start_pos: [2.55, -2.30, 2.72]
+  end_pos: [2.28, -2.06, 2.70]
+  target: [0.05, -0.18, 2.58]
+
+scene:
+  world:
+    sky_preset: none
+    background_color: [0.004, 0.004, 0.005]
+    background_strength: 0.08
+    fog_density: 0.0
+  materials:
+    - id: imperial_crimson_lacquer
+      kind: pbr
+      base_color: [0.46, 0.015, 0.015]
+      roughness: 0.22
+      metallic: 0.14
+      coat_weight: 0.68
+      coat_roughness: 0.11
+      subsurface_weight: 0.06
+    - id: obsidian_floor
+      kind: pbr
+      base_color: [0.008, 0.008, 0.009]
+      roughness: 0.14
+      metallic: 0.18
+      coat_weight: 0.65
+      coat_roughness: 0.08
+    - id: luminous_pearl_white
+      kind: pbr
+      base_color: [0.98, 0.98, 0.99]
+      roughness: 0.08
+      emission_color: [1.0, 0.99, 0.98]
+      emission_strength: 1.6
+  lights:
+    - id: white_back_rim
+      kind: area
+      location: [-3.4, 1.8, 3.6]
+      target: [0.0, -0.18, 2.65]
+      energy: 480.0
+      color: [1.0, 1.0, 1.0]
+      size_m: 2.2
+      spread_deg: 48.0
+    - id: white_key
+      kind: area
+      location: [3.2, -2.2, 3.8]
+      target: [-0.05, -0.18, 2.62]
+      energy: 320.0
+      color: [1.0, 0.98, 0.97]
+      size_m: 2.0
+      spread_deg: 58.0
+    - id: crimson_back_glow
+      kind: area
+      location: [-1.8, 2.8, 2.1]
+      target: [0.05, -0.15, 2.45]
+      energy: 520.0
+      color: [1.0, 0.02, 0.015]
+      size_m: 3.2
+      spread_deg: 72.0
+
+grade:
+  view_transform: AgX
+  look: "AgX - High Contrast"
+  exposure: 0.0

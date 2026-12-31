@@ -6,6 +6,7 @@ These rules apply to every human and AI agent working in this repository.
 
 Every new feature must update `README.md` and the website (`docs/`) in the same pull request.
 Do not mark a planned feature as live until it is implemented and tested on branch `ezshot`.
+After every finished video, record what worked (models, lighting, materials, camera, mist, sound, and mistakes) in `.agents/skills/ezshot/references/` and presets.
 
 ## Brand and Media Rules
 

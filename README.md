@@ -63,7 +63,8 @@ Available now on branch `ezshot`:
 - Quality tiers: `draft` (480p preview), `standard` (720p default for final videos), `cinema` (1080p option), and `2k` (2560x1440 option).
 - Auto GPU detection (`OPTIX`, `CUDA`, `HIP`, `ONEAPI`, `METAL`) with CPU fallback, Cycles persistent data in chunk renders, light tree, adaptive sampling, and SHA-256 content-hash chunk caching.
 - Measured on CPU laptop (`1280x720`, 36 spp): Cycles render dropped from `22.47s` to `14.72s` (`1.53x` faster, `30.7%` faster wall time) at `59.31 dB` PSNR parity. Blender accounts for `99.0%` of total time, so Python orchestration was kept simple rather than rewritten in Rust/C++.
-- Agent skill at [`.agents/skills/ezshot/SKILL.md`](./.agents/skills/ezshot/SKILL.md) with `ezshot catalog` and `ezshot validate`, verified with 3 distinct fresh-agent video requests (`monolith`, `neon_alley`, `planet_orbit`).
+- Agent skill at [`.agents/skills/ezshot/SKILL.md`](./.agents/skills/ezshot/SKILL.md) with `ezshot catalog`, `ezshot validate`, reusable look-dev guides under `.agents/skills/ezshot/references/`, and showcase preset `showcase_red_black_white.yaml`, verified with 3 distinct fresh-agent video requests (`monolith`, `neon_alley`, `planet_orbit`).
+- Artec 3D `"Dragon with pearl"` (`CC-BY-4.0`, credited in [`CREDITS.md`](./CREDITS.md)) benchmark stills verified in deep red, black, and white at `1280x720` (48 spp, `cycles_fast`) with real local CPU timings measured at 720p (`227.0s`), 1080p (`498.8s`), and 2K (`835.4s`). No sample media is published here until the final dragon video is approved.
 - Dual-license isolation: Apache 2.0 core never imports Blender; GPL-3.0-or-later worker runs as a separate subprocess via JSON.
 - Environment checker (`ezshot doctor`) for Python, `uv`, Git, Blender 5.2 LTS, FFmpeg, disk floor, licenses, and headless Cycles readiness.
 - Chunked render pipeline: encode, verify with `ffprobe`, delete temp frames, resume after crashes, and block saving inside the EzShot folder (prompts interactively when `--export` is omitted).
@@ -72,7 +73,7 @@ Available now on branch `ezshot`:
 
 Next up:
 
-- Hyperrealistic Chinese dragon (loong) benchmark stills and final 5 second video.
+- RIFE and Real-ESRGAN speedup benchmarks on the Artec 3D dragon clip, followed by the final approved 5 second dragon video.
 
 ## Website
 

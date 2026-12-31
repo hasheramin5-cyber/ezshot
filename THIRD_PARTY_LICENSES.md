@@ -33,7 +33,7 @@ package metadata.
 | `markdown-it-py` | `4.4.0` | `MIT` (PyPI classifier) |
 | `mdurl` | `0.1.2` | `MIT` (PyPI classifier) |
 | `numpy` | `2.6.0` | `BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0` |
-| `pillow` | `11.3.0` | `MIT-CMU` |
+| `pillow` | `13.0.0` | `MIT-CMU` |
 | `pydantic` | `2.14.4` | `MIT` |
 | `pydantic-core` | `2.50.5` | `MIT` |
 | `pygments` | `2.21.1` | `BSD-2-Clause` |
@@ -51,7 +51,7 @@ package metadata.
 | `iniconfig` | `2.3.1` | `MIT` |
 | `packaging` | `26.4` | `Apache-2.0 OR BSD-2-Clause` |
 | `pluggy` | `1.7.0` | `MIT` |
-| `pytest` | `8.4.2` | `MIT` |
+| `pytest` | `9.2.0` | `MIT` |
 | `ruff` | `0.17.8` | `MIT` |
 
 ## Voice Engines and Models (Audited)
@@ -69,9 +69,13 @@ with full 48 kHz mixing, music auto-ducking, loudness normalization, and sync.
 
 ## 3D Models, HDRIs, Textures, and Audio Assets
 
-Five public-domain (`CC0-1.0`) assets from Poly Haven are fetched locally into
-`.ezshot_cache/assets/` (git-ignored) by `ezshot fetch-assets` for the tea shot:
+Assets are stored locally under `.ezshot_cache/assets/` (git-ignored) and are
+not committed to Git. Key audited showcase assets include:
 
+- `dragon_with_pearl` ("Dragon with pearl", **Artec 3D** / `E_G_`, `CC-BY-4.0`,
+  [Sketchfab](https://sketchfab.com/3d-models/dragon-with-pearl-93d65f56fdd34311ad55112f90ba4a82))
+  Main showcase Chinese dragon scan (~999k faces). Commercial use allowed with attribution.
+- `the_sky_is_on_fire` (HDRI, Greg Zaal and Rico Cilliers, `CC0-1.0`)
 - `comfy_cafe` (HDRI, Sergej Majboroda, `CC0-1.0`)
 - `brown_planks_09` (2K PBR texture set, Rob Tuytel, `CC0-1.0`)
 - `clay_plaster` (1K PBR texture set, Amal Kumar, `CC0-1.0`)
