@@ -81,6 +81,15 @@ Describe the video in plain English, let the agent edit readable YAML project fi
 
 See [`ARCHITECTURE.md`](./ARCHITECTURE.md) and [`PROGRESS.md`](./PROGRESS.md) for details.
 
+## Website Preview
+
+A static three-color site lives in [`docs/index.html`](./docs/index.html) (`#000000`, `#FFFFFF`, `#FF0000`).
+It is not published yet while this repository is private. Preview locally:
+
+```powershell
+python -m http.server 8000 --directory docs
+```
+
 ## License
 
 EzShot splits its code across two open licenses:
