@@ -1,0 +1,22 @@
+EzShot
+Copyright 2026 EzShot Contributors
+
+This repository uses two licenses with a strict directory and process boundary:
+
+1. Apache License, Version 2.0 (see ./LICENSE)
+   Applies to everything outside renderers/blender_worker/, including
+   src/ezshot/, tests/, docs/, and future UI/CLI modules. Code under Apache 2.0
+   never imports Blender Python modules (bpy, bmesh, mathutils, or related
+   Blender APIs).
+
+2. GNU General Public License, Version 3 or later (see ./renderers/blender_worker/LICENSE)
+   Applies to renderers/blender_worker/, which uses the Blender Python API (bpy)
+   and runs strictly inside a separate Blender subprocess.
+
+Communication between the Apache 2.0 core and the GPL-3.0-or-later Blender
+worker happens only through engine-agnostic JSON files and rendered media files
+on disk. External tools (Blender 5.2.x LTS and FFmpeg) are never bundled or
+linked into EzShot; they are invoked as separate command-line programs.
+
+Automated checks in tests/test_license_boundary.py enforce this separation on
+every test run and CI build.
