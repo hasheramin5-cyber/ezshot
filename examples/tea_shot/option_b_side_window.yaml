@@ -1,0 +1,48 @@
+name: tea_option_b_side_window
+description: "Option B: 50mm classic eye-level angle with soft diffused 4400K side window light on warm oak."
+output:
+  fps: 24
+  duration_seconds: 5.0
+  aspect_ratio: "16:9"
+  chunk_seconds: 2.5
+camera:
+  lens_mm: 50.0
+  f_stop: 2.4
+  sensor_width_mm: 36.0
+  start_pos: [-0.07, -0.44, 0.195]
+  end_pos: [-0.05, -0.34, 0.170]
+  target: [0.008, 0.0, 0.054]
+  shutter_angle: 180.0
+  focus_offset_m: -0.010
+lighting:
+  preset: side_window
+  key_azimuth_deg: 98.0
+  key_elevation_deg: 27.0
+  key_temp_k: 4400.0
+  key_energy: 54.0
+  key_size_m: 0.85
+  window_mullions: true
+  fill_temp_k: 7000.0
+  fill_energy: 14.0
+  rim_energy: 7.5
+  ambient_strength: 0.045
+  room_haze_density: 0.0
+scene:
+  scene_type: tea_table
+  wood_tone: warm_oak
+  wood_roughness: 0.34
+  glass_thickness_mm: 3.0
+  glass_has_handle: true
+  tea_level: 0.78
+  tea_absorption_density: 84.0
+  tea_scatter_density: 0.0
+  steam_density: 0.28
+  show_coaster: false
+  show_spoon: true
+grade:
+  view_transform: AgX
+  look: "AgX - Medium High Contrast"
+  exposure: -0.15
+  glare_mix: 0.05
+  vignette_strength: 0.06
+  grain_strength: 0.0

@@ -71,35 +71,36 @@
         <div class="section-head">
           <h2>01 / Before and After</h2>
           <div class="switch-row" role="tablist" aria-label="Comparison pairs">
-            <button type="button" class="tab-btn active" data-pair="draft_vs_final">DRAFT V1 VS FINAL</button>
+            <button type="button" class="tab-btn active" data-pair="proc_vs_cc0">OLD VS CC0 REAL</button>
+            <button type="button" class="tab-btn" data-pair="draft_vs_final">DRAFT V1 VS 96 SPP</button>
             <button type="button" class="tab-btn" data-pair="eevee_vs_cycles">EEVEE VS CYCLES FAST</button>
           </div>
         </div>
 
         <p id="compare-caption" class="lead">
-          Same Option A shot (1280x720). Automated QA caught 22.9% highlight clipping, milky scatter in the tea, and solid steam in Draft v1.
+          Same Option A shot (1280x720). Upgraded from procedural wood and empty wall to CC0 Poly Haven photo wood, cafe HDRI, plaster wall, real props, sculpted concave spoon, and curling steam.
         </p>
 
         <div class="slider-frame" id="slider-frame">
           <img
             id="compare-after"
-            src="./assets/renders/option_a_golden_backlight.png"
-            alt="Refined Cycles Option A tea still"
+            src="./assets/renders/option_a_cc0_real.png"
+            alt="Upgraded Option A with CC0 textures, HDRI, props, and sculpted spoon"
             draggable="false"
           >
           <div class="slider-before" id="slider-before">
             <img
               id="compare-before"
-              src="./assets/renders/opt_a_draft_v1.png"
-              alt="Early Draft v1 tea still"
+              src="./assets/renders/option_a_golden_backlight.png"
+              alt="Earlier procedural Option A tea still"
               draggable="false"
             >
           </div>
           <div class="slider-line" id="slider-line" aria-hidden="true">
             <span class="slider-knob"></span>
           </div>
-          <span class="frame-badge badge-left" id="label-before">DRAFT V1 (25.3s)</span>
-          <span class="frame-badge badge-right" id="label-after">CYCLES 96 SPP (272.7s)</span>
+          <span class="frame-badge badge-left" id="label-before">OLD PROCEDURAL (272.7s)</span>
+          <span class="frame-badge badge-right" id="label-after">NEW CC0 REAL (196.0s)</span>
           <input
             type="range"
             id="compare-range"
@@ -144,11 +145,11 @@
           <figure class="preset-media">
             <img
               id="preset-img"
-              src="./assets/renders/option_a_golden_backlight.png"
-              alt="Option A golden backlight tea render"
+              src="./assets/renders/option_a_cc0_real.png"
+              alt="Option A golden backlight tea render with CC0 assets"
             >
             <figcaption id="preset-note">
-              85mm telephoto, f/2.2, warm 3600K 3/4 backlight. Passed QA with zero warnings.
+              85mm telephoto, f/2.2, warm 3600K 3/4 backlight with CC0 cafe HDRI, photo wood, real props, and sculpted spoon.
             </figcaption>
           </figure>
 
@@ -157,9 +158,9 @@
               <tbody>
                 <tr><th>LENS</th><td id="preset-lens">85mm, f/2.2</td></tr>
                 <tr><th>KEY LIGHT</th><td id="preset-light">3600K, 56W, 146 deg</td></tr>
-                <tr><th>WOOD</th><td id="preset-wood">walnut (roughness 0.27)</td></tr>
-                <tr><th>CPU TIME</th><td id="preset-time">272.72s (1280x720, 96 spp)</td></tr>
-                <tr><th>QA</th><td id="preset-qa">PASS, clipped 4.74%</td></tr>
+                <tr><th>WOOD</th><td id="preset-wood">brown_planks_09 (CC0 2K)</td></tr>
+                <tr><th>CPU TIME</th><td id="preset-time">195.97s (1280x720, 48 spp)</td></tr>
+                <tr><th>QA</th><td id="preset-qa">PASS, clipped 2.01%</td></tr>
               </tbody>
             </table>
 
@@ -205,9 +206,9 @@ scene:
             <p>Automated lint, format, unit tests, and license checks run on Ubuntu and Windows for branch <code>ezshot</code>.</p>
           </article>
           <article class="feature-card">
-            <span class="tag-planned">PLANNED</span>
+            <span class="tag-live">LIVE</span>
             <h3>CC0 Realism Upgrade</h3>
-            <p>Replace procedural table and wall surfaces with CC0 photo textures, interior HDRI, and real props with recorded credits.</p>
+            <p>Uses Poly Haven CC0 photo wood, cafe HDRI, clay plaster wall, and background props with recorded credits in <code>CREDITS.md</code>.</p>
           </article>
           <article class="feature-card">
             <span class="tag-planned">PLANNED</span>

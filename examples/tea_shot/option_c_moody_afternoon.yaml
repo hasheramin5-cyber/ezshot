@@ -1,0 +1,48 @@
+name: tea_option_c_moody_afternoon
+description: "Option C: 65mm macro-cinema diagonal angle with narrow 3100K late-afternoon sunbeam on dark walnut."
+output:
+  fps: 24
+  duration_seconds: 5.0
+  aspect_ratio: "16:9"
+  chunk_seconds: 2.5
+camera:
+  lens_mm: 65.0
+  f_stop: 2.0
+  sensor_width_mm: 36.0
+  start_pos: [-0.26, -0.44, 0.156]
+  end_pos: [-0.20, -0.34, 0.138]
+  target: [0.008, 0.0, 0.056]
+  shutter_angle: 180.0
+  focus_offset_m: -0.010
+lighting:
+  preset: moody_afternoon
+  key_azimuth_deg: 132.0
+  key_elevation_deg: 16.0
+  key_temp_k: 3100.0
+  key_energy: 44.0
+  key_size_m: 0.48
+  window_mullions: true
+  fill_temp_k: 7800.0
+  fill_energy: 6.5
+  rim_energy: 6.5
+  ambient_strength: 0.015
+  room_haze_density: 0.0
+scene:
+  scene_type: tea_table
+  wood_tone: dark_walnut
+  wood_roughness: 0.22
+  glass_thickness_mm: 3.2
+  glass_has_handle: true
+  tea_level: 0.76
+  tea_absorption_density: 102.0
+  tea_scatter_density: 0.0
+  steam_density: 0.38
+  show_coaster: false
+  show_spoon: true
+grade:
+  view_transform: AgX
+  look: "AgX - High Contrast"
+  exposure: -0.25
+  glare_mix: 0.08
+  vignette_strength: 0.14
+  grain_strength: 0.0

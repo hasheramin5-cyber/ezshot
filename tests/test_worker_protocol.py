@@ -61,3 +61,11 @@ def test_chunk_render_result_round_trip(tmp_path: Path) -> None:
     target = tmp_path / "chunk.json"
     write_json_model(original, target)
     assert read_json_model(ChunkRenderResult, target) == original
+
+
+def test_quality_profile_engine_override() -> None:
+    from ezshot.quality import resolve_quality_profile
+
+    for engine in ("cycles", "cycles_fast", "eevee"):
+        profile = resolve_quality_profile("standard", engine_override=engine)
+        assert profile.engine == engine
