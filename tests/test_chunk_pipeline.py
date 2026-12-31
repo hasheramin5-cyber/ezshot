@@ -47,6 +47,17 @@ def test_ensure_disk_floor_raises_when_below_limit(tmp_path: Path) -> None:
         ensure_disk_floor(tmp_path, min_free_gb=999_999.0)
 
 
+def test_ensure_external_export_dir_blocks_repo_folder(tmp_path: Path) -> None:
+    from ezshot.chunk_pipeline import ensure_external_export_dir
+
+    fake_repo = tmp_path / "ezshot_install"
+    (fake_repo / "exports").mkdir(parents=True)
+    with pytest.raises(ValueError, match="inside the EzShot installation folder"):
+        ensure_external_export_dir(fake_repo / "exports", repo_root=fake_repo)
+    outside = tmp_path / "user_videos"
+    assert ensure_external_export_dir(outside, repo_root=fake_repo) == outside.resolve()
+
+
 def test_chunk_pipeline_encodes_verifies_deletes_and_resumes(tmp_path: Path) -> None:
     if not find_ffmpeg_executable("ffmpeg") or not find_ffmpeg_executable("ffprobe"):
         pytest.skip("ffmpeg/ffprobe not installed on this runner")

@@ -37,6 +37,12 @@ This rule applies to branding and web UI only. Rendered 3D images and videos can
 - Never commit secrets, tokens, passwords, or personal local file paths.
 - Ask before spending money, installing system software, deleting files, publishing the website, or making the repository public.
 
+## Releases
+
+- Use semantic version tags with clear release notes (no double dashes or em dashes).
+- Publish a GitHub pre-release when a milestone is complete and tested.
+- Publish a full Latest release only at a major stable point after asking the user first.
+
 ## Git Workflow
 
 - Default branch is `ezshot` (not `main`).

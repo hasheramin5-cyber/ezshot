@@ -97,6 +97,7 @@ class ChunkRenderRequest(BaseModel):
     frame_start: int = Field(ge=1)
     frame_end: int = Field(ge=1)
     output_dir: str = Field(min_length=1)
+    assets: dict[str, dict[str, str]] = Field(default_factory=dict)
 
     def validate_frame_range(self) -> None:
         if self.frame_end < self.frame_start:

@@ -100,7 +100,7 @@ def _render_still(spec_path: Path) -> dict[str, object]:
 
 
 def _render_chunk(spec_path: Path) -> dict[str, object]:
-    from tea_scene import build_tea_scene
+    from tea_scene import build_tea_scene, update_tea_scene_for_time
 
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     project = spec["project"]
@@ -110,12 +110,16 @@ def _render_chunk(spec_path: Path) -> dict[str, object]:
     output_dir = Path(spec["output_dir"])
     output_dir.mkdir(parents=True, exist_ok=True)
     fps = int(project["output"]["fps"])
+    assets = spec.get("assets") or {}
 
     rendered_files: list[str] = []
     t0 = time.perf_counter()
+    first_time = (frame_start - 1) / float(fps)
+    scene = build_tea_scene(project, profile, first_time, assets=assets)
     for frame_idx in range(frame_start, frame_end + 1):
         at_seconds = (frame_idx - 1) / float(fps)
-        scene = build_tea_scene(project, profile, at_seconds)
+        if frame_idx > frame_start:
+            update_tea_scene_for_time(scene, project, at_seconds)
         out_png = output_dir / f"frame_{frame_idx:04d}.png"
         scene.render.filepath = str(out_png)
         bpy.ops.render.render(write_still=True)

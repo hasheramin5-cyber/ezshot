@@ -176,6 +176,9 @@ def render_chunk_frames(
     frame_end: int,
     output_dir: Path,
     *,
+    samples_override: int | None = None,
+    resolution_override: tuple[int, int] | None = None,
+    engine_override: RenderEngine | None = None,
     repo_root: Path | None = None,
     min_free_gb: float = MIN_FREE_DISK_GB,
     timeout: int = 1800,
@@ -185,7 +188,12 @@ def render_chunk_frames(
     ensure_disk_floor(output_dir, min_free_gb=min_free_gb)
     blender_bin, worker_script = _resolve_blender_and_worker(root)
 
-    profile = QUALITY_PROFILES[quality]
+    profile = resolve_quality_profile(
+        quality,
+        samples_override=samples_override,
+        resolution_override=resolution_override,
+        engine_override=engine_override,
+    )
     output_dir = output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -200,6 +208,7 @@ def render_chunk_frames(
             frame_start=frame_start,
             frame_end=frame_end,
             output_dir=str(output_dir),
+            assets=load_cached_tea_assets(root),
         )
         request.validate_frame_range()
         write_json_model(request, spec_path)
