@@ -28,7 +28,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid #FF0000;
+  outline: 2px solid #000000;
   outline-offset: 2px;
 }
 
@@ -41,7 +41,8 @@ button {
 }
 
 button:hover {
-  border-color: #FF0000;
+  background: #000000;
+  color: #FFFFFF;
 }
 
 form {
@@ -56,6 +57,10 @@ form input {
   padding: 8px 10px;
   border: 1px solid #000000;
   border-radius: 0;
+}
+
+form input:focus-visible {
+  outline-offset: -1px;
 }
 
 form button {
@@ -92,7 +97,7 @@ label input {
   width: 18px;
   height: 18px;
   margin: 0;
-  accent-color: #FF0000;
+  accent-color: #000000;
 }
 
 label span {
