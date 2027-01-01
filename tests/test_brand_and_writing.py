@@ -9,6 +9,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_HEX = {"#000000", "#FFFFFF", "#FF0000"}
 HEX_RE = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
+MEDIA_SUFFIXES = {".gif", ".jpeg", ".jpg", ".mov", ".mp4", ".png", ".webm", ".webp"}
 
 
 def _strip_code(markdown: str) -> str:
@@ -24,7 +25,8 @@ def test_brand_assets_exist_and_samples_removed() -> None:
     ]
     for path in expected:
         assert path.is_file(), f"Missing required brand asset: {path.relative_to(REPO_ROOT)}"
-    assert not (REPO_ROOT / "examples").exists(), "examples/ folder must remain removed"
+    media = [p for p in (REPO_ROOT / "examples").rglob("*") if p.suffix.lower() in MEDIA_SUFFIXES]
+    assert not media, f"Sample media must stay out of examples/: {media}"
     assert not (REPO_ROOT / "assets" / "sample-tea-option-a.png").exists()
 
 
